@@ -5,9 +5,13 @@ A [Maester Pack](https://maester.dev/docs/packs) that checks Microsoft Entra ID 
 resilience, version 2023). Each test names the measure it supports in `Control` (`ch-ikt-ms:<measure>`), so the
 Maester report lists the results under the standard's measures, next to the measures no test covers yet.
 
+**Status: preview.** Not released yet. The first release follows a run against a real tenant.
+
 The tests only read configuration; they change nothing in the tenant.
 
 ## Install and run
+
+These commands work once a release exists.
 
     Install-MtPack Timohone/maester-packs-timohone/ikt-ms
     Connect-Maester
@@ -44,3 +48,14 @@ IDs and sections, not the standard's text. `tools/Test-Pack.ps1` fails when the 
 | MP.TH.IKT.1006 | Guest users have restricted directory access | `ch-ikt-ms:PR.AC-4` | Medium |
 
 MP.TH.IKT.1004 takes the parameters `MinimumCount` (default 2) and `MaximumCount` (default 4).
+
+## Disclaimer
+
+This is not legal advice and not a proof of compliance. A passing check covers only the technical setting it reads,
+not whether a measure of the standard is met.
+
+## License
+
+The code is MIT licensed. The IKT-Minimalstandard is © Bundesamt für wirtschaftliche Landesversorgung BWL and
+licensed under CC BY 4.0. The pack refers to its measures by ID and describes them in its own words. The full text is
+in [swiss-controls](https://github.com/Timohone/swiss-controls).

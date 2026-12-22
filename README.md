@@ -3,13 +3,18 @@
 [Maester Packs](https://maester.dev/docs/packs) that check Microsoft 365 configuration against Swiss regulations and
 standards. Every pack needs Maester 3.1 or later.
 
+**Status: preview.** Not released yet. The first release follows a run against a real tenant. Until then the checks
+are tested only against mock data.
+
 ## Packs
 
-| Pack | Folder | Code | Checks |
-| --- | --- | --- | --- |
-| IKT-Minimalstandard (Schweiz) – Microsoft Entra ID | [ikt-ms](ikt-ms/README.md) | `TH.IKT` | Entra ID against measures of the IKT-Minimalstandard 2023 |
+| Pack | Folder | Code | Checks | Status |
+| --- | --- | --- | --- | --- |
+| IKT-Minimalstandard (Schweiz) – Microsoft Entra ID | [ikt-ms](ikt-ms/README.md) | `TH.IKT` | Entra ID against measures of the IKT-Minimalstandard 2023 | Preview, not released |
 
 ## Install and run
+
+These commands work once a release exists.
 
     Install-MtPack Timohone/maester-packs-timohone/<folder>
     Connect-Maester
@@ -47,10 +52,37 @@ Invoke-MtTest -Path ./ikt-ms
 Disable-MtGraphFixture
 ```
 
+To record a scenario from a test tenant (never a production tenant):
+
+```powershell
+Connect-Maester
+Enable-MtGraphFixture -Mode Record -Path ./fixtures/ikt-ms -Scenario <name>
+Invoke-MtTest -Path ./ikt-ms
+Disable-MtGraphFixture
+```
+
+Review the sanitised output in `fixtures/ikt-ms/<name>/` before you commit it. Add `<name>` with its `expectations`
+to `scenario.json`. Never commit the `.salt` file; `.gitignore` excludes it.
+
+To update the framework file, copy the published catalogue of swiss-controls and run `./tools/Test-Pack.ps1`:
+
+```powershell
+Copy-Item ../swiss-controls/dist/maester/ch-ikt-ms.json ikt-ms/tests/frameworks/ch-ikt-ms.json
+```
+
 The ikt-ms fixtures are generated: change a scenario in `tools/Build-Fixtures.ps1`, run it, then run the tests.
 Hand-made fixtures use fake IDs starting with `fa4efa4e` and the domain `contoso.onmicrosoft.com`. Never commit a
 `.salt` file from a recording.
 
+## Disclaimer
+
+This is not legal advice and not a proof of compliance. A passing check covers only the technical setting it reads,
+not whether a measure of a standard is met.
+
 ## License
 
-[MIT](LICENSE)
+The code is [MIT](LICENSE) licensed.
+
+The IKT-Minimalstandard is © Bundesamt für wirtschaftliche Landesversorgung BWL and licensed under CC BY 4.0. This
+repository refers to its measures by ID and describes them in its own words. The full text is in
+[swiss-controls](https://github.com/Timohone/swiss-controls).
