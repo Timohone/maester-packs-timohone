@@ -76,6 +76,7 @@ Describe 'Test-ThCaAppliesToAll' {
         @{ Case = 'authentication flows set to none'; Change = @{ authenticationFlows = [pscustomobject]@{ transferMethods = 'none' } }; Expected = $true }
         @{ Case = 'an application filter in include mode'; Change = @{ applications = [pscustomobject]@{ includeApplications = @('All'); excludeApplications = @(); applicationFilter = [pscustomobject]@{ mode = 'include'; rule = 'CustomSecurityAttribute.Sensitivity -eq "High"' } } }; Expected = $false }
         @{ Case = 'an application filter in exclude mode'; Change = @{ applications = [pscustomobject]@{ includeApplications = @('All'); excludeApplications = @(); applicationFilter = [pscustomobject]@{ mode = 'exclude'; rule = 'CustomSecurityAttribute.Sensitivity -eq "Low"' } } }; Expected = $false }
+        @{ Case = 'a time condition (beta)'; Change = @{ times = [pscustomobject]@{ includedRanges = @('2026-01-01T00:00:00Z/2026-02-01T00:00:00Z') } }; Expected = $false }
         @{ Case = 'device states (beta)'; Change = @{ deviceStates = [pscustomobject]@{ includeStates = @('All'); excludeStates = @('Compliant') } }; Expected = $false }
         @{ Case = 'all devices included'; Change = @{ devices = [pscustomobject]@{ includeDevices = @('All'); excludeDevices = @(); deviceFilter = $null } }; Expected = $true }
         @{ Case = 'excluded devices'; Change = @{ devices = [pscustomobject]@{ includeDevices = @('All'); excludeDevices = @('Compliant'); deviceFilter = $null } }; Expected = $false }

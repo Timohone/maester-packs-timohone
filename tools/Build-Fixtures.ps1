@@ -204,6 +204,7 @@ $scenarios = @{
     'admin-role-excluded'  = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
     'legacy-auth-not-blocked' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
     'disabled-admin'       = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); Disabled = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
+    'admin-state-unreadable' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); NoState = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
     'pim-time-bound'       = @{ P1 = $true; P2 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); TimeBound = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
     'service-principal-admin' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2, $breakGlassUser, $automation); Consent = @(); Guests = $restrictedGuests }
 }
@@ -250,9 +251,10 @@ foreach ($name in $scenarios.Keys) {
     }
     foreach ($user in @(@($s.Admins) + @($s.GroupMembers) | Where-Object { $_ -and $_.'@odata.type' -eq '#microsoft.graph.user' })) {
         $on = $user.id -notin $s.Disabled
-        $null = New-MtGraphFixture @common -Scenario $name -Uri "v1.0/users/$($user.id)?`$select=id,accountEnabled" `
-            -Response ([ordered]@{ '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#users(id,accountEnabled)/$entity'; id = $user.id; accountEnabled = $on }) `
-            -Note "Account $(if ($on) { 'enabled' } else { 'disabled' })."
+        $body = [ordered]@{ '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#users(id,accountEnabled)/$entity'; id = $user.id; accountEnabled = $on }
+        if ($user.id -in $s.NoState) { $body.Remove('accountEnabled') }
+        $null = New-MtGraphFixture @common -Scenario $name -Uri "v1.0/users/$($user.id)?`$select=id,accountEnabled" -Response $body `
+            -Note $(if ($user.id -in $s.NoState) { 'The response has no accountEnabled field.' } else { "Account $(if ($on) { 'enabled' } else { 'disabled' })." })
     }
     foreach ($group in @($s.Admins | Where-Object { $_.'@odata.type' -eq '#microsoft.graph.group' })) {
         $null = New-MtGraphFixture @common -Scenario $name -Uri "v1.0/groups/$($group.id)/members" `

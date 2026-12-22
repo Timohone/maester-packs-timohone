@@ -2,7 +2,7 @@ function Test-ThCaAppliesToAll {
     <#
     .SYNOPSIS
     Returns whether a Conditional Access policy applies to every sign-in of the users it targets: all cloud apps, and
-    no application filter, risk, platform, location, device or authentication flow condition that narrows it.
+    no application filter, risk, platform, location, device, time or authentication flow condition that narrows it.
 
     .DESCRIPTION
     Which users the policy targets is left to the caller, unless RoleId is given. Excluded users, groups and guests
@@ -55,6 +55,7 @@ function Test-ThCaAppliesToAll {
         if ($includeDevices.Count -gt 0 -and ($includeDevices.Count -gt 1 -or $includeDevices[0] -ne 'All')) { return $false }
     }
     if ($null -ne $c.deviceStates) { return $false }
+    if ($null -ne $c.times) { return $false }
     $transfer = "$($c.authenticationFlows.transferMethods)"
     if ($transfer -and $transfer -ne 'none') { return $false }
 
