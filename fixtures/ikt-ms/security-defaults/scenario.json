@@ -1,0 +1,14 @@
+{
+  "name": "security-defaults",
+  "description": "Entra ID Free with security defaults on and no Conditional Access. Two Global Administrators, low-risk user consent, guests limited.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.IKT.1001": "Passed"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "well-configured",
+  "description": "Entra ID P1. Conditional Access requires MFA for all users (with an excluded emergency access account) and for administrators, and blocks legacy authentication. Three Global Administrators, no user consent, guests restricted.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.IKT.1001": "Passed"
+  }
+}

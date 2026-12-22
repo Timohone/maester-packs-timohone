@@ -1,0 +1,14 @@
+{
+  "name": "badly-configured",
+  "description": "Entra ID P1. Only report-only Conditional Access policies, security defaults off. One Global Administrator, legacy user consent, guests have member access.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.IKT.1001": "Failed"
+  }
+}

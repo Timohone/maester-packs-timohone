@@ -1,0 +1,33 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-1.0.json",
+  "Id": "timohone.ikt-ms",
+  "Guid": "9350811d-fdc6-4ca0-9bc1-ed409fa28646",
+  "Name": "IKT-Minimalstandard (Schweiz) – Microsoft Entra ID",
+  "Description": "Checks Microsoft Entra ID against measures of the Swiss IKT-Minimalstandard (minimum standard for improving ICT resilience). Each test names the measure it supports.",
+  "Version": "0.1.0",
+  "Publisher": "timohone",
+  "License": "MIT",
+  "Homepage": "https://github.com/Timohone/maester-packs-timohone/tree/main/ikt-ms",
+  "Support": "https://github.com/Timohone/maester-packs-timohone/issues",
+  "RequiresMaester": ">=3.1",
+  "Code": "TH.IKT",
+  "Suites": [
+    "tests"
+  ],
+  "Helpers": [
+    "helpers"
+  ],
+  "Guide": "maester-pack.guide.json",
+  "Uses": {
+    "Services": [
+      "Graph"
+    ],
+    "GraphScopes": [
+      "Policy.Read.All",
+      "Directory.Read.All"
+    ],
+    "TenantWrites": [],
+    "Network": [],
+    "Modules": []
+  }
+}

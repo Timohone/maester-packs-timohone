@@ -1,0 +1,15 @@
+{
+  "note": "Entra ID Free: no subscriptions.",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/subscribedskus",
+    "key": "GET v1.0/subscribedskus"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#subscribedSkus",
+      "value": null
+    }
+  }
+}

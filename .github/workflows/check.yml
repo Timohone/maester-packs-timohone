@@ -1,0 +1,36 @@
+# Checks the packs on each push and pull request: tools/Test-Pack.ps1 (Test-MtPack valid with Low risk and no
+# findings, framework file identical to the published catalogue) and the Pester tests, which replay the mock data
+# in fixtures/ against every test.
+name: Check packs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Maester and Pester
+        shell: pwsh
+        run: |
+          Install-PSResource -Name Maester -Version '[3.1.0,4.0.0)' -TrustRepository -Quiet
+          Install-PSResource -Name Pester -Version '[5.7.0,)' -TrustRepository -Quiet
+          Get-InstalledPSResource Maester, Pester | Format-Table Name, Version
+
+      - name: Check the pack
+        shell: pwsh
+        run: ./tools/Test-Pack.ps1
+
+      - name: Replay the mock data scenarios
+        shell: pwsh
+        run: |
+          $r = Invoke-Pester ./tests -PassThru -Output Detailed
+          if ($r.FailedCount -gt 0 -or $r.FailedBlocksCount -gt 0 -or $r.TotalCount -eq 0) { exit 1 }

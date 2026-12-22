@@ -1,0 +1,14 @@
+{
+  "name": "free-nothing",
+  "description": "Entra ID Free with security defaults off. Listing Conditional Access policies answers 403.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.IKT.1001": "Failed"
+  }
+}
