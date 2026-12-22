@@ -12,7 +12,8 @@ function Test-ThIktAllUsersMfa {
         Mitre              = ('T1078', 'T1110'),
         Control            = 'ch-ikt-ms:PR.AC-7',
         Service            = 'Graph',
-        Permission         = 'Graph:Scope:Policy.Read.All',
+        Permission         = ('Graph:Scope:Policy.Read.All',
+            'Graph:Scope:LicenseAssignment.Read.All | Graph:Scope:Organization.Read.All | Graph:Scope:Directory.Read.All'),
         Author             = 'Timohone'
     )]
     [CmdletBinding()]
@@ -24,7 +25,8 @@ function Test-ThIktAllUsersMfa {
         return $true
     }
 
-    $policies = @(Get-ThEnabledCaPolicy | Where-Object {
+    $ca = Get-ThEnabledCaPolicy
+    $policies = @($ca.Policies | Where-Object {
             @($_.conditions.users.includeUsers) -contains 'All' -and
             (Test-ThCaAppliesToAll -Policy $_) -and
             (Test-ThCaRequiresMfa -Policy $_)
@@ -33,7 +35,7 @@ function Test-ThIktAllUsersMfa {
     if ($policies.Count -eq 0) {
         Add-MtTestResultDetail -Result ('Security defaults are off, and no enabled Conditional Access policy requires multifactor authentication ' +
             'for all users and all cloud apps without further conditions. Report-only policies, and policies limited to ' +
-            'certain risk levels, platforms, locations, devices, client apps or authentication flows, do not count.')
+            'certain apps, risk levels, platforms, locations, devices, client apps or authentication flows, do not count.')
         return $false
     }
 
@@ -48,6 +50,11 @@ function Test-ThIktAllUsersMfa {
         "| $name | $exclusions |"
     }
     $table = (@('| Policy | Excluded users, groups, roles and guests |', '| --- | --- |') + $rows) -join "`n"
-    Add-MtTestResultDetail -Result "Well done. These enabled Conditional Access policies require multifactor authentication for all users:`n`n$table"
+    $result = "Well done. These enabled Conditional Access policies require multifactor authentication for all users:`n`n$table"
+    if (-not $ca.LicenceVerified) {
+        $result += ("`n`n**Note:** the tenant's licences could not be read, so it is not confirmed that the tenant has Entra ID P1 " +
+            'and that these policies are enforced. Grant LicenseAssignment.Read.All (or Organization.Read.All) to confirm it.')
+    }
+    Add-MtTestResultDetail -Result $result
     return $true
 }

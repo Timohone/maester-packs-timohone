@@ -3,6 +3,14 @@
 BeforeAll {
     . (Join-Path $PSScriptRoot '../ikt-ms/helpers/Test-ThCaRequiresMfa.ps1')
     . (Join-Path $PSScriptRoot '../ikt-ms/helpers/Test-ThCaAppliesToAll.ps1')
+    . (Join-Path $PSScriptRoot '../ikt-ms/helpers/Get-ThEnabledCaPolicy.ps1')
+
+    # An error as Graph throws it: an exception whose Response carries the status code.
+    function New-GraphError([string] $Status) {
+        $exception = [System.Exception]::new("Response status code does not indicate success: $Status")
+        $exception | Add-Member -NotePropertyName Response -NotePropertyValue ([pscustomobject]@{ StatusCode = $Status })
+        $exception
+    }
 
     # Stand-in for Maester's command: a custom authentication strength resolved from Graph.
     function Invoke-MtGraphRequest([string] $RelativeUri, [string] $ApiVersion) {
@@ -65,6 +73,13 @@ Describe 'Test-ThCaAppliesToAll' {
         @{ Case = 'trusted locations excluded'; Change = @{ locations = [pscustomobject]@{ includeLocations = @('All'); excludeLocations = @('AllTrusted') } }; Expected = $false }
         @{ Case = 'a device filter'; Change = @{ devices = [pscustomobject]@{ deviceFilter = [pscustomobject]@{ mode = 'exclude'; rule = 'device.isCompliant -eq True' } } }; Expected = $false }
         @{ Case = 'an authentication flow'; Change = @{ authenticationFlows = [pscustomobject]@{ transferMethods = 'deviceCodeFlow' } }; Expected = $false }
+        @{ Case = 'authentication flows set to none'; Change = @{ authenticationFlows = [pscustomobject]@{ transferMethods = 'none' } }; Expected = $true }
+        @{ Case = 'an application filter in include mode'; Change = @{ applications = [pscustomobject]@{ includeApplications = @('All'); excludeApplications = @(); applicationFilter = [pscustomobject]@{ mode = 'include'; rule = 'CustomSecurityAttribute.Sensitivity -eq "High"' } } }; Expected = $false }
+        @{ Case = 'an application filter in exclude mode'; Change = @{ applications = [pscustomobject]@{ includeApplications = @('All'); excludeApplications = @(); applicationFilter = [pscustomobject]@{ mode = 'exclude'; rule = 'CustomSecurityAttribute.Sensitivity -eq "Low"' } } }; Expected = $false }
+        @{ Case = 'device states (beta)'; Change = @{ deviceStates = [pscustomobject]@{ includeStates = @('All'); excludeStates = @('Compliant') } }; Expected = $false }
+        @{ Case = 'all devices included'; Change = @{ devices = [pscustomobject]@{ includeDevices = @('All'); excludeDevices = @(); deviceFilter = $null } }; Expected = $true }
+        @{ Case = 'excluded devices'; Change = @{ devices = [pscustomobject]@{ includeDevices = @('All'); excludeDevices = @('Compliant'); deviceFilter = $null } }; Expected = $false }
+        @{ Case = 'some devices included'; Change = @{ devices = [pscustomobject]@{ includeDevices = @('Compliant'); excludeDevices = @(); deviceFilter = $null } }; Expected = $false }
         @{ Case = 'browser only'; Change = @{ clientAppTypes = @('browser') }; Expected = $false }
         @{ Case = 'one app'; Change = @{ applications = [pscustomobject]@{ includeApplications = @('00000003-0000-0ff1-ce00-000000000000'); excludeApplications = @() } }; Expected = $false }
         @{ Case = 'an excluded app'; Change = @{ applications = [pscustomobject]@{ includeApplications = @('All'); excludeApplications = @('fa4efa4e-0000-4000-8000-0000000000f1') } }; Expected = $false }
@@ -74,5 +89,35 @@ Describe 'Test-ThCaAppliesToAll' {
 
     It 'ignores the client app types when asked' {
         Test-ThCaAppliesToAll -Policy (New-Policy @{ clientAppTypes = @('exchangeActiveSync', 'other') }) -IgnoreClientAppTypes | Should -BeTrue
+    }
+}
+
+Describe 'Get-ThEnabledCaPolicy' {
+    BeforeAll {
+        function Get-MtConditionalAccessPolicy { [pscustomobject]@{ id = 'fa4efa4e-0000-4000-8000-0000000000c1'; state = 'enabled' } }
+    }
+
+    It 'returns the policies, verified, with Entra ID P1' {
+        function Get-MtLicenseInformation { 'P1' }
+        $r = Get-ThEnabledCaPolicy
+        @($r.Policies).Count | Should -Be 1
+        $r.LicenceVerified | Should -BeTrue
+    }
+
+    It 'returns no policies with Entra ID Free' {
+        function Get-MtLicenseInformation { 'Free' }
+        @((Get-ThEnabledCaPolicy).Policies).Count | Should -Be 0
+    }
+
+    It 'returns the policies, unverified, when the licences answer 403' {
+        function Get-MtLicenseInformation { throw (New-GraphError 'Forbidden') }
+        $r = Get-ThEnabledCaPolicy
+        @($r.Policies).Count | Should -Be 1
+        $r.LicenceVerified | Should -BeFalse
+    }
+
+    It 'throws any other failure to read the licences' {
+        function Get-MtLicenseInformation { throw (New-GraphError 'InternalServerError') }
+        { Get-ThEnabledCaPolicy } | Should -Throw
     }
 }

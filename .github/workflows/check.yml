@@ -22,7 +22,7 @@ jobs:
         shell: pwsh
         run: |
           Install-PSResource -Name Maester -Version '[3.1.0,4.0.0)' -TrustRepository -Quiet
-          Install-PSResource -Name Pester -Version '[5.7.0,)' -TrustRepository -Quiet
+          Install-PSResource -Name Pester -Version '[5.7.0,7.0.0)' -TrustRepository -Quiet
           Get-InstalledPSResource Maester, Pester | Format-Table Name, Version
 
       - name: Check the pack
@@ -33,4 +33,5 @@ jobs:
         shell: pwsh
         run: |
           $r = Invoke-Pester ./tests -PassThru -Output Detailed
-          if ($r.FailedCount -gt 0 -or $r.FailedBlocksCount -gt 0 -or $r.TotalCount -eq 0) { exit 1 }
+          # Result is Failed also when a container or block fails, such as a scenario.json that cannot be read.
+          if ($r.Result -ne 'Passed' -or $r.TotalCount -eq 0) { exit 1 }

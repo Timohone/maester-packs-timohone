@@ -11,7 +11,7 @@
       "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#organization",
       "value": [
         {
-          "assignedPlans": null,
+          "assignedPlans": [],
           "businessPhones": [],
           "city": null,
           "country": null,

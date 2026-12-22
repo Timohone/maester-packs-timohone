@@ -7,7 +7,9 @@ The test passes when either:
 - **security defaults** are on (free with every tenant), or
 - an **enabled** Conditional Access policy (Entra ID P1) includes **all users** and **all cloud apps** and requires **MFA** or an **authentication strength** that satisfies MFA.
 
-The policy must apply to every sign-in: no sign-in, user or insider risk condition, no platform, location or device filter, no authentication flow condition, no excluded apps, and all client apps (or both browser and mobile apps and desktop clients). With several grant controls joined by **OR**, each of them must be MFA. Report-only policies do not count, because they enforce nothing.
+The policy must apply to every sign-in: no excluded apps and no application filter, no sign-in, user or insider risk condition, no platform, location, device or device state condition, no authentication flow condition, and all client apps (or both browser and mobile apps and desktop clients). With several grant controls joined by **OR**, each of them must be MFA. Report-only policies do not count, because they enforce nothing.
+
+When the tenant's licences cannot be read, the test decides from the policies alone and says in the result that enforcement (Entra ID P1) is not confirmed.
 
 A policy may exclude emergency access accounts, groups, roles or guests; the exclusions are listed in the result so you can confirm each one is intended.
 
