@@ -8,11 +8,11 @@ are tested only against mock data.
 
 ## Packs
 
-| Pack | Folder | Code | Checks | Status |
-| --- | --- | --- | --- | --- |
-| IKT-Minimalstandard (Schweiz) – Microsoft Entra ID | [ikt-ms](ikt-ms/README.md) | `TH.IKT` | Entra ID against measures of the IKT-Minimalstandard 2023 | Preview, not released |
-| nDSG / DSV (Schweiz) – Microsoft 365 | [ndsg](ndsg/README.md) | `TH.NDSG` | Microsoft 365 settings that support data security under DSG Art. 8 and DSV Art. 3 and 4 | Preview, not released |
-| FINMA-RS 2023/1 (Schweiz) – Microsoft 365 | [finma-2023-1](finma-2023-1/README.md) | `TH.FINMA` | Microsoft 365 settings that support a few technical requirements of FINMA-RS 2023/1 (Rz 64, 65, 76–80) | Preview, not released |
+| Pack | Folder | Code | Frameworks | Checks | Status |
+| --- | --- | --- | --- | --- | --- |
+| IKT-Minimalstandard (Schweiz) – Microsoft Entra ID | [ikt-ms](ikt-ms/README.md) | `TH.IKT` | `ch-ikt-ms` | 6: Entra ID against measures of the IKT-Minimalstandard 2023 | Preview, not released |
+| nDSG / DSV (Schweiz) – Microsoft 365 | [ndsg](ndsg/README.md) | `TH.NDSG` | `ch-dsv`, `ch-dsg` | 6: Microsoft 365 settings that support data security under DSG Art. 8 and DSV Art. 3 and 4 | Preview, not released |
+| FINMA-RS 2023/1 (Schweiz) – Microsoft 365 | [finma-2023-1](finma-2023-1/README.md) | `TH.FINMA` | `ch-finma-rs-2023-1` | 7: Microsoft 365 settings that support a few technical requirements of FINMA-RS 2023/1 (Rz 64, 65, 76–80) | Preview, not released |
 
 ## Install and run
 
@@ -21,6 +21,10 @@ These commands work once a release exists.
     Install-MtPack Timohone/maester-packs-timohone/<folder>
     Connect-Maester
     Invoke-Maester -Pack <code>
+
+The `ndsg` and `finma-2023-1` packs also read the unified audit log from Exchange Online. Connect it with
+`Connect-Maester -Service Graph, ExchangeOnline`; without it, Maester skips that check. Each pack's README lists its
+licence needs.
 
 Test IDs are `MP.<code>.<number>`, numbered from 1001 in the order tests are added and never reused, such as
 `MP.TH.IKT.1001`.
@@ -61,19 +65,22 @@ Invoke-MtTest -Path ./ikt-ms
 Disable-MtGraphFixture
 ```
 
-To record a scenario from a test tenant (never a production tenant):
+To record a scenario from a test tenant (never a production tenant), use the pack's folder name for `<pack>`:
 
 ```powershell
 Connect-Maester
-Enable-MtGraphFixture -Mode Record -Path ./fixtures/ikt-ms -Scenario <name>
-Invoke-MtTest -Path ./ikt-ms
+Enable-MtGraphFixture -Mode Record -Path ./fixtures/<pack> -Scenario <name>
+Invoke-MtTest -Path ./<pack>
 Disable-MtGraphFixture
 ```
 
-Review the sanitised output in `fixtures/ikt-ms/<name>/` before you commit it. Add `<name>` with its `expectations`
+Use `Invoke-MtTest -Path ./<pack>`, not `Invoke-Maester -Path ./<pack>`: the latter runs the folder as custom tests
+without the pack's helpers. To run the whole pack, install it.
+
+Review the sanitised output in `fixtures/<pack>/<name>/` before you commit it. Add `<name>` with its `expectations`
 to `scenario.json`. Never commit the `.salt` file; `.gitignore` excludes it.
 
-To update the framework file, copy the published catalogue of swiss-controls and run `./tools/Test-Pack.ps1`:
+To update a framework file, copy the published catalogue of swiss-controls and run `./tools/Test-Pack.ps1`:
 
 ```powershell
 Copy-Item ../swiss-controls/dist/maester/ch-ikt-ms.json ikt-ms/tests/frameworks/ch-ikt-ms.json
@@ -87,12 +94,17 @@ Hand-made fixtures use fake IDs starting with `fa4efa4e` and the domain `contoso
 ## Disclaimer
 
 This is not legal advice and not a proof of compliance. A passing check covers only the technical setting it reads,
-not whether a measure of a standard is met.
+not whether a measure or requirement is met. DSV Art. 4 (logging) applies only to certain processing. FINMA-RS 2023/1
+addresses banks, and securities firms where it applies to them.
 
 ## License
 
 The code is [MIT](LICENSE) licensed.
 
-The IKT-Minimalstandard is © Bundesamt für wirtschaftliche Landesversorgung BWL and licensed under CC BY 4.0. This
-repository refers to its measures by ID and describes them in its own words. The full text is in
+The texts the packs refer to have their own terms:
+
+- DSG, DSV and FINMA-RS 2023/1 are official works and not protected by copyright (Art. 5 URG).
+- The IKT-Minimalstandard is © Bundesamt für wirtschaftliche Landesversorgung BWL and licensed under CC BY 4.0.
+
+The packs refer to requirements by ID and describe them in their own words. The full texts are in
 [swiss-controls](https://github.com/Timohone/swiss-controls).

@@ -28,7 +28,7 @@ role is enough.
 Conditional Access needs Entra ID P1. In a tenant without it, the MFA tests pass when **security defaults** are on
 and fail when they are off: security defaults are free, so a tenant without P1 is not exempt. Report-only
 Conditional Access policies never count, because they enforce nothing. The tests of Global Administrators, user
-consent and guest access work on Entra ID Free.
+consent and guest access work on Entra ID Free. This pack does not need Exchange Online or SharePoint.
 
 ## The framework file
 
@@ -47,7 +47,8 @@ IDs and sections, not the standard's text. `tools/Test-Pack.ps1` fails when the 
 | MP.TH.IKT.1005 | Users cannot consent to applications on their own | `ch-ikt-ms:PR.AC-1` | High |
 | MP.TH.IKT.1006 | Guest users have restricted directory access | `ch-ikt-ms:PR.AC-4` | Medium |
 
-MP.TH.IKT.1004 takes the parameters `MinimumCount` (default 2) and `MaximumCount` (default 4).
+MP.TH.IKT.1004 takes the parameters `MinimumCount` (default 2) and `MaximumCount` (default 4). Guest (B2B) holders
+count toward the maximum but not the minimum, and make an otherwise passing result Investigate.
 
 ## Disclaimer
 

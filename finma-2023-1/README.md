@@ -67,7 +67,8 @@ margin numbers and sections, not the text. `tools/Test-Pack.ps1` fails when the 
 | MP.TH.FINMA.1006 | SharePoint and OneDrive do not allow anonymous links | `ch-finma-rs-2023-1:rz-76`, `ch-finma-rs-2023-1:rz-78` | High |
 | MP.TH.FINMA.1007 | The unified audit log is turned on | `ch-finma-rs-2023-1:rz-65`, `ch-finma-rs-2023-1:rz-77` | High |
 
-MP.TH.FINMA.1004 takes the parameters `MinimumCount` (default 2) and `MaximumCount` (default 4).
+MP.TH.FINMA.1004 takes the parameters `MinimumCount` (default 2) and `MaximumCount` (default 4). Guest (B2B) holders
+count toward the maximum but not the minimum, and make an otherwise passing result Investigate.
 
 ## Disclaimer
 

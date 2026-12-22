@@ -1,8 +1,14 @@
 # Changelog
 
-## finma-2023-1 0.1.0
+## Unreleased
 
-Unreleased.
+Preview. No pack is released yet; all three are at version 0.1.0.
+
+- Three packs: `ikt-ms`, `ndsg`, `finma-2023-1`.
+- The check logic is shared: it lives in `shared/helpers/` and `tools/Sync-Helpers.ps1` copies it into each pack. CI runs `-Check`.
+- Guest (B2B) Global Administrators count toward the maximum but not the minimum of MP.TH.IKT.1004 and MP.TH.FINMA.1004, and make an otherwise passing result Investigate.
+
+### finma-2023-1 0.1.0
 
 - **MP.TH.FINMA.1001** All users must use multifactor authentication (`ch-finma-rs-2023-1:rz-64`, `ch-finma-rs-2023-1:rz-78`)
 - **MP.TH.FINMA.1002** Administrators must use multifactor authentication (`ch-finma-rs-2023-1:rz-80`)
@@ -12,9 +18,7 @@ Unreleased.
 - **MP.TH.FINMA.1006** SharePoint and OneDrive do not allow anonymous links (`ch-finma-rs-2023-1:rz-76`, `ch-finma-rs-2023-1:rz-78`)
 - **MP.TH.FINMA.1007** The unified audit log is turned on (`ch-finma-rs-2023-1:rz-65`, `ch-finma-rs-2023-1:rz-77`)
 
-## ndsg 0.1.0
-
-Unreleased.
+### ndsg 0.1.0
 
 - **MP.TH.NDSG.1001** All users must use multifactor authentication (`ch-dsv:art-3.abs-1.lit-c`, `ch-dsg:art-8.abs-1`)
 - **MP.TH.NDSG.1002** Legacy authentication is blocked (`ch-dsv:art-3.abs-1.lit-c`, `ch-dsg:art-8.abs-1`)
@@ -23,9 +27,7 @@ Unreleased.
 - **MP.TH.NDSG.1005** SharePoint and OneDrive do not allow anonymous links (`ch-dsv:art-3.abs-1.lit-a`, `ch-dsv:art-3.abs-3.lit-b`, `ch-dsg:art-8.abs-1`)
 - **MP.TH.NDSG.1006** The unified audit log is turned on (`ch-dsv:art-3.abs-3.lit-a`, `ch-dsv:art-3.abs-3.lit-c`, `ch-dsv:art-4.abs-1`, `ch-dsg:art-8.abs-1`)
 
-## ikt-ms 0.1.0
-
-Unreleased.
+### ikt-ms 0.1.0
 
 - **MP.TH.IKT.1001** All users must use multifactor authentication (`ch-ikt-ms:PR.AC-7`)
 - **MP.TH.IKT.1002** Administrators must use multifactor authentication (`ch-ikt-ms:PR.AC-7`)
