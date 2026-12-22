@@ -276,14 +276,14 @@ switch ($Pack) {
         }
     }
     'ndsg' {
-        # No admin test in this pack, so no role assignments. Spo is the sharingCapability, SpoStatus an error answer.
+        # No admin test in this pack, so no role assignments. free-nothing has the consent policies a new Free tenant has. Spo is the sharingCapability, SpoStatus an error answer.
         $well = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Consent = @(); Guests = $limitedGuests; Invites = 'adminsAndGuestInviters'; Spo = 'externalUserSharingOnly' }
         $scenarios = @{
             'well-configured'    = $well.Clone()
             'locked-down'        = @{ P1 = $false; SD = $true; Consent = @(); Guests = $restrictedGuests; Invites = 'none'; Spo = 'disabled' }
             'existing-guests-only' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Consent = @(); Guests = $limitedGuests; Invites = 'adminsAndGuestInviters'; Spo = 'existingExternalUserSharingOnly' }
             'badly-configured'   = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabledForReportingButNotEnforced'); Consent = @('microsoft-user-default-legacy'); Guests = $memberGuests; Invites = 'everyone'; Spo = 'externalUserAndGuestSharing' }
-            'free-nothing'       = @{ P1 = $false; SD = $false; Ca403 = $true; Consent = @('fa4efa4e-custom-consent'); Guests = $limitedGuests; Invites = 'everyone'; Spo = 'externalUserAndGuestSharing' }
+            'free-nothing'       = @{ P1 = $false; SD = $false; Ca403 = $true; Consent = @('microsoft-user-default-recommended', 'microsoft-user-default-allow-consent-apps'); Guests = $limitedGuests; Invites = 'everyone'; Spo = 'externalUserAndGuestSharing' }
             'members-can-invite' = $well.Clone()
             'no-sharepoint'      = $well.Clone()
             'sharepoint-unreadable' = $well.Clone()

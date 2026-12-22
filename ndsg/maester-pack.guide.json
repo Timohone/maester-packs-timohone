@@ -43,7 +43,7 @@
       "ManagedIdentity": true,
       "WorkloadIdentity": true
     },
-    "Text": "Give the app the application permissions listed on this page, connect with Connect-MgGraph (and Connect-ExchangeOnline for the audit log test), and run Invoke-Maester -Pack TH.NDSG -SkipBuiltIn -SkipGraphConnect -NonInteractive."
+    "Text": "Give the app the Graph application permissions listed on this page. For the audit log test, also give it the Exchange Online application permission Exchange.ManageAsApp and an Entra role such as Global Reader. Connect with Connect-MgGraph and Connect-ExchangeOnline, and run Invoke-Maester -Pack TH.NDSG -SkipBuiltIn -SkipGraphConnect -NonInteractive."
   },
   "Support": {
     "Pack": "https://github.com/Timohone/maester-packs-timohone/issues"

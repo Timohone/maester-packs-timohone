@@ -15,5 +15,8 @@
     "MP.TH.NDSG.1004": "Passed",
     "MP.TH.NDSG.1005": "Skipped",
     "MP.TH.NDSG.1006": "Skipped"
+  },
+  "reason": {
+    "MP.TH.NDSG.1005": "TestSkipped"
   }
 }

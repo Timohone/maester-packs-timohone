@@ -1,5 +1,5 @@
 {
-  "note": "User consent: fa4efa4e-custom-consent. Guest role 10dae51f-b6af-4016-8d66-8c2a99b929b3. Invites from everyone.",
+  "note": "User consent: microsoft-user-default-recommended, microsoft-user-default-allow-consent-apps. Guest role 10dae51f-b6af-4016-8d66-8c2a99b929b3. Invites from everyone.",
   "request": {
     "method": "GET",
     "uri": "v1.0/policies/authorizationpolicy",
@@ -22,7 +22,8 @@
         "allowedToReadBitlockerKeysForOwnedDevice": true,
         "allowedToReadOtherUsers": true,
         "permissionGrantPoliciesAssigned": [
-          "ManagePermissionGrantsForSelf.fa4efa4e-custom-consent",
+          "ManagePermissionGrantsForSelf.microsoft-user-default-recommended",
+          "ManagePermissionGrantsForSelf.microsoft-user-default-allow-consent-apps",
           "ManagePermissionGrantsForOwnedResource.microsoft-dynamically-managed-permissions-for-team"
         ]
       },

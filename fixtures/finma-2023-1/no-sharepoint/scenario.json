@@ -16,5 +16,8 @@
     "MP.TH.FINMA.1005": "Passed",
     "MP.TH.FINMA.1006": "Skipped",
     "MP.TH.FINMA.1007": "Skipped"
+  },
+  "reason": {
+    "MP.TH.FINMA.1006": "TestSkipped"
   }
 }

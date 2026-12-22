@@ -2,7 +2,8 @@
 # Replays every fixture set under fixtures/<pack> against each pack (every folder with a maester-pack.json) and checks
 # each test's result against the scenario's expectations. Every Graph test of a pack must pass in one scenario and fail
 # in another. A test that needs another service (its Service attribute names more than Graph) is skipped in replay,
-# so it must be Skipped in every scenario; tests/NonGraphTests.Tests.ps1 proves its Passed and Failed cases.
+# so it must be Skipped in every scenario; tests/NonGraphTests.Tests.ps1 proves its Passed and Failed cases. A scenario's
+# optional "reason" object maps a test ID to the ReasonCode its result must have.
 
 BeforeDiscovery {
     $root = Join-Path $PSScriptRoot '..'
@@ -14,7 +15,9 @@ BeforeDiscovery {
                 $scenario = Get-Content -LiteralPath (Join-Path $dir.FullName 'scenario.json') -Raw | ConvertFrom-Json
                 $pack + @{
                     Name         = $dir.Name
-                    Expectations = @($scenario.expectations.PSObject.Properties | ForEach-Object { @{ Id = $_.Name; Expected = $_.Value } })
+                    Expectations = @($scenario.expectations.PSObject.Properties | ForEach-Object {
+                        @{ Id = $_.Name; Expected = $_.Value; Reason = $(if ($scenario.PSObject.Properties['reason']) { "$($scenario.reason.($_.Name))" } else { '' }) }
+                    })
                 }
             }
         })
@@ -44,6 +47,8 @@ Describe '<Pack> scenario <Name>' -ForEach $scenarios {
         $row.Count | Should -Be 1 -Because "the run should have one row for $Id"
         $because = "$Id should be $Expected ($($row[0].ReasonCode) $($row[0].ReasonDetail))"
         $row[0].Result | Should -Be $Expected -Because $because
+        # Optional: the scenario's reason names the reason code a result must have, such as why a test was skipped.
+        if ($Reason) { $row[0].ReasonCode | Should -Be $Reason -Because "$Id should be $Expected because of $Reason ($($row[0].ReasonDetail))" }
     }
 
     It 'has a fixture for every Graph request' {
