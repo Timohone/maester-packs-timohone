@@ -1,0 +1,64 @@
+{
+  "note": "Tenant context of every run.",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/organization",
+    "key": "GET v1.0/organization"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#organization",
+      "value": [
+        {
+          "assignedPlans": [
+            {
+              "assignedDateTime": "2026-01-05T08:00:00Z",
+              "capabilityStatus": "Enabled",
+              "service": "AADPremiumService",
+              "servicePlanId": "41781fb2-bc02-4b7c-bd55-b576c07bb09d"
+            },
+            {
+              "assignedDateTime": "2026-01-05T08:00:00Z",
+              "capabilityStatus": "Enabled",
+              "service": "MultiFactorService",
+              "servicePlanId": "8a256a2b-b617-496d-b51b-e76466e88db0"
+            }
+          ],
+          "businessPhones": [],
+          "city": null,
+          "country": null,
+          "countryLetterCode": "CH",
+          "createdDateTime": "2025-03-01T09:00:00Z",
+          "deletedDateTime": null,
+          "displayName": "Contoso",
+          "id": "fa4efa4e-0000-4000-8000-000000000000",
+          "marketingNotificationEmails": [],
+          "onPremisesLastSyncDateTime": null,
+          "onPremisesSyncEnabled": null,
+          "postalCode": null,
+          "preferredLanguage": "de",
+          "privacyProfile": null,
+          "provisionedPlans": [],
+          "securityComplianceNotificationMails": [],
+          "securityComplianceNotificationPhones": [],
+          "state": null,
+          "street": null,
+          "technicalNotificationMails": [
+            "admin@contoso.onmicrosoft.com"
+          ],
+          "tenantType": "AAD",
+          "verifiedDomains": [
+            {
+              "capabilities": "Email, OfficeCommunicationsOnline",
+              "isDefault": true,
+              "isInitial": true,
+              "name": "contoso.onmicrosoft.com",
+              "type": "Managed"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

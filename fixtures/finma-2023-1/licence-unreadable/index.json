@@ -47,23 +47,23 @@
       "status": 403
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-0000000000b1?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-0000000000b1_21666a8fff.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-0000000000b1?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-0000000000b1_7e57c1a815.json",
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000101?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000101_73a232aae4.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000101?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000101_ec6d22e7c4.json",
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000102_551304cfbe.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000102_4bb32cef73.json",
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000103?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000103_c05f14f895.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000103?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000103_c6289bb891.json",
       "status": 200
     }
   ]

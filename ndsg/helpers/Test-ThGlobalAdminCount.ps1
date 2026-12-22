@@ -2,7 +2,9 @@ function Test-ThGlobalAdminCount {
     <#
     .SYNOPSIS
     Returns whether between MinimumCount and MaximumCount enabled users permanently hold the Global Administrator
-    role; $null (Investigate) when the count is in range but members that are not users hold the role.
+    role; $null (Investigate) when the count is in range but guests or members that are not users hold the role.
+    Guests (B2B) count toward MaximumCount but not toward MinimumCount: they cannot stand in for the organisation's
+    own administrators.
     #>
     [CmdletBinding()]
     [OutputType([bool])]
@@ -50,11 +52,17 @@ function Test-ThGlobalAdminCount {
     $users = @($members | Where-Object '@odata.type' -EQ $userType)
     $others = @($members | Where-Object { $_.'@odata.type' -notin $userType, $groupType })
 
-    # Count only enabled accounts; the state is read in one batched request.
+    # Count only enabled accounts, and tell guests from members; both are read in one batched request. A guest has
+    # userType 'Guest'; when userType is missing, a B2B account is recognised by '#EXT#' in its user principal name.
     $enabled = @{}
+    $guestIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
     if ($users.Count) {
-        foreach ($state in @(Invoke-MtGraphRequest -RelativeUri 'users' -UniqueId @($users.id) -Select id, accountEnabled -ApiVersion v1.0)) {
-            if ($state -and $state.accountEnabled -is [bool]) { $enabled["$($state.id)"] = $state.accountEnabled }
+        foreach ($state in @(Invoke-MtGraphRequest -RelativeUri 'users' -UniqueId @($users.id) -Select id, accountEnabled, userType, userPrincipalName -ApiVersion v1.0)) {
+            if (-not $state) { continue }
+            if ($state.accountEnabled -is [bool]) { $enabled["$($state.id)"] = $state.accountEnabled }
+            $upn = "$(if ($state.userPrincipalName) { $state.userPrincipalName } else { ($users | Where-Object id -EQ $state.id | Select-Object -First 1).userPrincipalName })"
+            $guest = if ("$($state.userType)") { "$($state.userType)" -eq 'Guest' } else { $upn -like '*#EXT#*' }
+            if ($guest) { $null = $guestIds.Add("$($state.id)") }
         }
         $unknown = @($users | Where-Object { -not $enabled.ContainsKey("$($_.id)") })
         if ($unknown.Count) {
@@ -63,26 +71,36 @@ function Test-ThGlobalAdminCount {
     }
 
     $counted = [System.Collections.Generic.List[object]]::new()
+    $countedGuests = [System.Collections.Generic.List[object]]::new()
     $rows = foreach ($m in @($users) + @($others)) {
         $type = "$($m.'@odata.type')" -replace '^#microsoft\.graph\.', ''
+        if ($guestIds.Contains("$($m.id)")) { $type = 'guest user' }
         $name = "$(if ($m.userPrincipalName) { $m.userPrincipalName } elseif ($m.displayName) { $m.displayName } else { $m.id })" -replace '\|', '\|'
         $status = if ($m.'@odata.type' -ne $userType) { 'no: not a user, review it' }
         elseif ($permanentIds -and -not $permanentIds.Contains("$($m.id)")) { 'no: time-bound assignment' }
         elseif (-not $enabled["$($m.id)"]) { 'no: account disabled, remove the role' }
+        elseif ($guestIds.Contains("$($m.id)")) { $countedGuests.Add($m); 'toward the maximum only: guest, review it' }
         else { $counted.Add($m); 'yes' }
         "| $name | $type | $status |"
     }
     $table = if ($rows) { "`n`n" + ((@('| Member | Type | Counted |', '| --- | --- | --- |') + $rows) -join "`n") } else { '' }
 
     $count = $counted.Count
-    $inRange = $count -ge $MinimumCount -and $count -le $MaximumCount
+    $guestCount = $countedGuests.Count
+    $total = $count + $guestCount
+    $inRange = $count -ge $MinimumCount -and $total -le $MaximumCount
+    $guestText = if ($guestCount) { " and $guestCount enabled guest user(s)" } else { '' }
     $summary = if ($inRange) {
-        "$count enabled users permanently hold the Global Administrator role, which is between $MinimumCount and $MaximumCount."
+        if ($guestCount) {
+            "$count enabled member users$guestText permanently hold the Global Administrator role: at least $MinimumCount members and at most $MaximumCount in all."
+        } else {
+            "$count enabled users permanently hold the Global Administrator role, which is between $MinimumCount and $MaximumCount."
+        }
     } elseif ($count -lt $MinimumCount) {
-        "Only $count enabled user(s) permanently hold the Global Administrator role; at least $MinimumCount are needed so that " +
-        'the tenant can still be administered when one account is unavailable.'
+        "Only $count enabled member user(s)$guestText permanently hold the Global Administrator role; at least $MinimumCount member users are " +
+        'needed so that the tenant can still be administered when one account is unavailable. Guests do not count toward the minimum.'
     } else {
-        "$count enabled users permanently hold the Global Administrator role; at most $MaximumCount should. Assign less " +
+        "$count enabled member user(s)$guestText permanently hold the Global Administrator role; at most $MaximumCount should. Assign less " +
         'privileged roles, or make the assignments eligible through Privileged Identity Management.'
     }
     $disabled = @($users | Where-Object { -not $enabled["$($_.id)"] })
@@ -90,9 +108,17 @@ function Test-ThGlobalAdminCount {
         $summary += " $($disabled.Count) disabled account(s) still hold the role and are not counted; remove the role from them."
     }
 
-    if ($inRange -and $others.Count) {
-        Add-MtTestResultDetail -Investigate -Result ("$summary`n`n$($others.Count) member(s) that are not users (such as service " +
-            "principals) hold the role. Review each of them: an application with Global Administrator is standing privileged access.$table")
+    if ($inRange -and ($others.Count -or $guestCount)) {
+        $review = @()
+        if ($guestCount) {
+            $review += "$guestCount guest user(s) from another organisation hold the role. Review each of them: an external account with " +
+            'Global Administrator is standing privileged access that your organisation does not manage.'
+        }
+        if ($others.Count) {
+            $review += "$($others.Count) member(s) that are not users (such as service principals) hold the role. Review each of them: " +
+            'an application with Global Administrator is standing privileged access.'
+        }
+        Add-MtTestResultDetail -Investigate -Result ("$summary`n`n$($review -join ' ')$table")
         return $null
     }
     Add-MtTestResultDetail -Result "$(if ($inRange) { 'Well done. ' })$summary$table"

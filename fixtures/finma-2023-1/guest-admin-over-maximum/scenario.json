@@ -1,0 +1,20 @@
+{
+  "name": "guest-admin-over-maximum",
+  "description": "Entra ID P1, well configured, with four member users and one B2B guest holding the Global Administrator role: the guest counts toward the maximum. SharePoint sharing with new and existing guests. The audit log test is skipped in replay (Exchange Online).",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.FINMA.1001": "Passed",
+    "MP.TH.FINMA.1002": "Passed",
+    "MP.TH.FINMA.1003": "Passed",
+    "MP.TH.FINMA.1004": "Failed",
+    "MP.TH.FINMA.1005": "Passed",
+    "MP.TH.FINMA.1006": "Passed",
+    "MP.TH.FINMA.1007": "Skipped"
+  }
+}

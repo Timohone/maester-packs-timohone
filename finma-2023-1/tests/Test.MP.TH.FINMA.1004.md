@@ -8,6 +8,7 @@ The test counts the **enabled users** that **permanently** hold the role, starti
 - A **role-assignable group** that holds the role is replaced by its members; a user who holds the role both directly and through a group counts once.
 - **Disabled** accounts are listed but not counted: remove the role from them. If the account state cannot be read, the test ends in an error rather than guessing.
 - **Service principals** that hold the role are listed but not counted. When the number of users is in range, the result is **Investigate**: review each of them, as an application with Global Administrator is standing privileged access too. Out of range, the test fails.
+- **Guest users** (B2B accounts from another organisation: `userType` Guest, or `#EXT#` in the user principal name when `userType` is missing) are listed and count toward the maximum, but not toward the minimum: they cannot stand in for your own administrators. When the count is otherwise in range, any guest holder makes the result **Investigate**.
 
 If the tenant's licences or role assignments cannot be read, the test ends in an error: Maester needs the licences to tell whether PIM assignments must be read.
 
@@ -17,7 +18,7 @@ The bounds are the parameters `MinimumCount` (default 2) and `MaximumCount` (def
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com), go to **Identity** > **Roles & admins** > **Global Administrator** and review the assignments.
 2. Too few: add a second account, for example a cloud-only emergency access account.
-3. Remove the role from disabled accounts, and review service principals that hold it.
+3. Remove the role from disabled accounts, and review guests and service principals that hold it.
 4. Too many: give administrators the least privileged role that fits their work, or (with Entra ID P2) make the assignment **eligible** in Privileged Identity Management.
 
 #### Related links

@@ -32,28 +32,28 @@
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000101?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000101_73a232aae4.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000101?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000101_ec6d22e7c4.json",
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000102_551304cfbe.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000102_4bb32cef73.json",
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000103?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000103_c05f14f895.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000103?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000103_c6289bb891.json",
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000104?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000104_d6d82ffb36.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000104?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000104_74b48c78fa.json",
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000105?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000105_313c2592ae.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000105?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000105_3f8835ef95.json",
       "status": 200
     }
   ]

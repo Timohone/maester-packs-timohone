@@ -1,0 +1,18 @@
+{
+  "note": "Account disabled. userType Member.",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled,userType,userPrincipalName",
+    "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled,userType,userPrincipalName"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,accountEnabled,userType,userPrincipalName)/$entity",
+      "accountEnabled": false,
+      "id": "fa4efa4e-0000-4000-8000-000000000102",
+      "userPrincipalName": "beat.admin@contoso.onmicrosoft.com",
+      "userType": "Member"
+    }
+  }
+}

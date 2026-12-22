@@ -201,6 +201,9 @@ $pimUri = "v1.0/roleManagement/directory/roleAssignmentScheduleInstances?`$filte
 $roleUri = "v1.0/roleManagement/directory/roleAssignments?`$filter=roleDefinitionId eq '$globalAdmin'&expand=principal"
 $admin1 = User 1 'Anna Admin'; $admin2 = User 2 'Beat Admin'; $admin3 = User 3 'Carla Admin'; $admin4 = User 4 'Dario Admin'
 $admin5 = User 5 'Elena Admin'; $breakGlassUser = User 99 'Emergency Access'
+# A B2B guest from another tenant with the Global Administrator role.
+$guestAdmin = User 50 'Gina Guest'
+$guestAdmin.userPrincipalName = 'gina.guest_fabrikam.com#EXT#@contoso.onmicrosoft.com'
 $breakGlassUser.id = $breakGlass
 $wellAdmins = @($admin1, $admin2, $breakGlassUser, $adminGroup)
 $wellGroupMembers = @($admin3)
@@ -246,6 +249,9 @@ switch ($Pack) {
             'admin-state-unreadable' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); NoState = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
             'pim-time-bound'       = @{ P1 = $true; P2 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); TimeBound = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
             'service-principal-admin' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2, $breakGlassUser, $automation); Consent = @(); Guests = $restrictedGuests }
+            'guest-admin'          = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $guestAdmin); Consent = @(); Guests = $restrictedGuests }
+            'guest-admin-over-maximum' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($wellAdmins + $guestAdmin); GroupMembers = $wellGroupMembers; Consent = @(); Guests = $restrictedGuests }
+            'guest-admin-extra'    = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2, $guestAdmin); NoUserType = @($guestAdmin.id); Consent = @(); Guests = $restrictedGuests }
         }
         $risky = $scenarios['risk-only-mfa'].Ca.value[0]
         $risky.displayName = 'CA001: Require MFA for risky sign-ins'
@@ -330,10 +336,16 @@ foreach ($name in $scenarios.Keys) {
     }
     foreach ($user in @(@($s.Admins) + @($s.GroupMembers) | Where-Object { $_ -and $_.'@odata.type' -eq '#microsoft.graph.user' })) {
         $on = $user.id -notin $s.Disabled
-        $body = [ordered]@{ '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#users(id,accountEnabled)/$entity'; id = $user.id; accountEnabled = $on }
+        $guest = $user.userPrincipalName -like '*#EXT#*'
+        $body = [ordered]@{
+            '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#users(id,accountEnabled,userType,userPrincipalName)/$entity'
+            id = $user.id; accountEnabled = $on; userType = $(if ($guest) { 'Guest' } else { 'Member' }); userPrincipalName = $user.userPrincipalName
+        }
         if ($user.id -in $s.NoState) { $body.Remove('accountEnabled') }
-        $null = New-MtGraphFixture @common -Scenario $name -Uri "v1.0/users/$($user.id)?`$select=id,accountEnabled" -Response $body `
-            -Note $(if ($user.id -in $s.NoState) { 'The response has no accountEnabled field.' } else { "Account $(if ($on) { 'enabled' } else { 'disabled' })." })
+        if ($user.id -in $s.NoUserType) { $body.Remove('userType') }
+        $note = if ($user.id -in $s.NoState) { 'The response has no accountEnabled field.' } else { "Account $(if ($on) { 'enabled' } else { 'disabled' })." }
+        $note += $(if ($user.id -in $s.NoUserType) { ' No userType; the user principal name has #EXT#.' } else { " userType $($body.userType)." })
+        $null = New-MtGraphFixture @common -Scenario $name -Uri "v1.0/users/$($user.id)?`$select=id,accountEnabled,userType,userPrincipalName" -Response $body -Note $note
     }
     foreach ($group in @($s.Admins | Where-Object { $_.'@odata.type' -eq '#microsoft.graph.group' })) {
         $null = New-MtGraphFixture @common -Scenario $name -Uri "v1.0/groups/$($group.id)/members" `

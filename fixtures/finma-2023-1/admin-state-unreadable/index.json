@@ -42,13 +42,13 @@
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000101?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000101_73a232aae4.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000101?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000101_ec6d22e7c4.json",
       "status": 200
     },
     {
-      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled",
-      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000102_551304cfbe.json",
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled,userType,userPrincipalName",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000102_4bb32cef73.json",
       "status": 200
     }
   ]
