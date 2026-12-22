@@ -3,7 +3,8 @@ function Test-ThGlobalAdminCount {
     .SYNOPSIS
     Returns whether between MinimumCount and MaximumCount enabled users permanently hold the Global Administrator
     role; $null (Investigate) when the count is in range but guests or members that are not users hold the role.
-    Guests (B2B) count toward MaximumCount but not toward MinimumCount: they cannot stand in for the organisation's
+    Guest and external accounts (userType Guest or #EXT# in the user principal name) count toward MaximumCount but not
+    toward MinimumCount: they cannot stand in for the organisation's
     own administrators.
     #>
     [CmdletBinding()]
@@ -52,8 +53,9 @@ function Test-ThGlobalAdminCount {
     $users = @($members | Where-Object '@odata.type' -EQ $userType)
     $others = @($members | Where-Object { $_.'@odata.type' -notin $userType, $groupType })
 
-    # Count only enabled accounts, and tell guests from members; both are read in one batched request. A guest has
-    # userType 'Guest'; when userType is missing, a B2B account is recognised by '#EXT#' in its user principal name.
+    # Count only enabled accounts, and tell external accounts from members; both are read in one batched request. An
+    # account is external when userType is 'Guest' or its user principal name has '#EXT#' (B2B guests, and B2B or
+    # cross-tenant synced accounts with userType Member). Without userType and user principal name it cannot be told.
     $enabled = @{}
     $guestIds = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
     if ($users.Count) {
@@ -61,8 +63,10 @@ function Test-ThGlobalAdminCount {
             if (-not $state) { continue }
             if ($state.accountEnabled -is [bool]) { $enabled["$($state.id)"] = $state.accountEnabled }
             $upn = "$(if ($state.userPrincipalName) { $state.userPrincipalName } else { ($users | Where-Object id -EQ $state.id | Select-Object -First 1).userPrincipalName })"
-            $guest = if ("$($state.userType)") { "$($state.userType)" -eq 'Guest' } else { $upn -like '*#EXT#*' }
-            if ($guest) { $null = $guestIds.Add("$($state.id)") }
+            if (-not "$($state.userType)" -and -not $upn) {
+                throw "Could not read the user type or user principal name of Global Administrator $($state.id), so it cannot be told whether the account is external."
+            }
+            if ("$($state.userType)" -eq 'Guest' -or $upn -like '*#EXT#*') { $null = $guestIds.Add("$($state.id)") }
         }
         $unknown = @($users | Where-Object { -not $enabled.ContainsKey("$($_.id)") })
         if ($unknown.Count) {
@@ -74,12 +78,12 @@ function Test-ThGlobalAdminCount {
     $countedGuests = [System.Collections.Generic.List[object]]::new()
     $rows = foreach ($m in @($users) + @($others)) {
         $type = "$($m.'@odata.type')" -replace '^#microsoft\.graph\.', ''
-        if ($guestIds.Contains("$($m.id)")) { $type = 'guest user' }
+        if ($guestIds.Contains("$($m.id)")) { $type = 'external user' }
         $name = "$(if ($m.userPrincipalName) { $m.userPrincipalName } elseif ($m.displayName) { $m.displayName } else { $m.id })" -replace '\|', '\|'
         $status = if ($m.'@odata.type' -ne $userType) { 'no: not a user, review it' }
         elseif ($permanentIds -and -not $permanentIds.Contains("$($m.id)")) { 'no: time-bound assignment' }
         elseif (-not $enabled["$($m.id)"]) { 'no: account disabled, remove the role' }
-        elseif ($guestIds.Contains("$($m.id)")) { $countedGuests.Add($m); 'toward the maximum only: guest, review it' }
+        elseif ($guestIds.Contains("$($m.id)")) { $countedGuests.Add($m); 'toward the maximum only: external account, review it' }
         else { $counted.Add($m); 'yes' }
         "| $name | $type | $status |"
     }
@@ -89,16 +93,17 @@ function Test-ThGlobalAdminCount {
     $guestCount = $countedGuests.Count
     $total = $count + $guestCount
     $inRange = $count -ge $MinimumCount -and $total -le $MaximumCount
-    $guestText = if ($guestCount) { " and $guestCount enabled guest user(s)" } else { '' }
+    $guestText = if ($guestCount) { " and $guestCount enabled external account(s) (guest or #EXT#)" } else { '' }
     $summary = if ($inRange) {
         if ($guestCount) {
-            "$count enabled member users$guestText permanently hold the Global Administrator role: at least $MinimumCount members and at most $MaximumCount in all."
+            "$count enabled member users and $guestCount enabled external account(s) permanently hold the Global Administrator role. " +
+            "That meets the minimum of $MinimumCount member users and stays within the maximum of $MaximumCount holders in all."
         } else {
             "$count enabled users permanently hold the Global Administrator role, which is between $MinimumCount and $MaximumCount."
         }
     } elseif ($count -lt $MinimumCount) {
         "Only $count enabled member user(s)$guestText permanently hold the Global Administrator role; at least $MinimumCount member users are " +
-        'needed so that the tenant can still be administered when one account is unavailable. Guests do not count toward the minimum.'
+        'needed so that the tenant can still be administered when one account is unavailable. Guest and external accounts do not count toward the minimum.'
     } else {
         "$count enabled member user(s)$guestText permanently hold the Global Administrator role; at most $MaximumCount should. Assign less " +
         'privileged roles, or make the assignments eligible through Privileged Identity Management.'
@@ -111,7 +116,7 @@ function Test-ThGlobalAdminCount {
     if ($inRange -and ($others.Count -or $guestCount)) {
         $review = @()
         if ($guestCount) {
-            $review += "$guestCount guest user(s) from another organisation hold the role. Review each of them: an external account with " +
+            $review += "$guestCount guest or external account(s) from another organisation hold the role. Review each of them: an external account with " +
             'Global Administrator is standing privileged access that your organisation does not manage.'
         }
         if ($others.Count) {

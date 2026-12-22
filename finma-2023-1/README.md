@@ -77,6 +77,7 @@ technical setting it reads, not whether the institution manages its operational 
 
 ## License
 
-The code is MIT licensed. FINMA circulars are official works and not protected by copyright (Art. 5 URG). The pack
+The code is MIT licensed. FINMA circulars are, in our understanding, official works and not protected by
+copyright (Art. 5 URG). The pack
 refers to the margin numbers by number and describes them in its own words. The full text is in
 [swiss-controls](https://github.com/Timohone/swiss-controls) and on [finma.ch](https://www.finma.ch).

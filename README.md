@@ -3,8 +3,7 @@
 [Maester Packs](https://maester.dev/docs/packs) that check Microsoft 365 configuration against Swiss regulations and
 standards. Every pack needs Maester 3.1 or later.
 
-**Status: preview.** Not released yet. The first release follows a run against a real tenant. Until then the checks
-are tested only against mock data.
+**Status: preview.** Tested against mock data and one test tenant; not released yet.
 
 ## Packs
 
@@ -103,7 +102,8 @@ The code is [MIT](LICENSE) licensed.
 
 The texts the packs refer to have their own terms:
 
-- DSG, DSV and FINMA-RS 2023/1 are official works and not protected by copyright (Art. 5 URG).
+- DSG and DSV are official works and not protected by copyright (Art. 5 URG). FINMA circulars are, in our
+  understanding, official works as well (Art. 5 URG).
 - The IKT-Minimalstandard is © Bundesamt für wirtschaftliche Landesversorgung BWL and licensed under CC BY 4.0.
 
 The packs refer to requirements by ID and describe them in their own words. The full texts are in

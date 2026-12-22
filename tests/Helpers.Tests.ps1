@@ -216,3 +216,33 @@ Describe 'Test-ThSharePointAnonymousLinksOff' {
         { Test-ThSharePointAnonymousLinksOff } | Should -Throw
     }
 }
+
+Describe 'Test-ThGlobalAdminCount account type' {
+    BeforeAll {
+        . (Join-Path $PSScriptRoot '../shared/helpers/Test-ThGlobalAdminCount.ps1')
+        function Add-MtTestResultDetail([string] $Result, [switch] $Investigate) { $script:detail = @{ Result = $Result; Investigate = $Investigate.IsPresent } }
+        function Get-MtLicenseInformation { 'P1' }
+        function Get-MtRoleMember { $script:members }
+        function Invoke-MtGraphRequest { $script:states }
+        function New-Admin([int] $n, [string] $Upn) {
+            $m = [ordered]@{ '@odata.type' = '#microsoft.graph.user'; id = ('fa4efa4e-0000-4000-8000-0000000001{0:d2}' -f $n) }
+            if ($Upn) { $m.userPrincipalName = $Upn }
+            [pscustomobject]$m
+        }
+    }
+    BeforeEach { $script:detail = $null }
+
+    It 'counts a member without userType whose user principal name has no #EXT#' {
+        $script:members = @((New-Admin 1 'anna.admin@contoso.onmicrosoft.com'), (New-Admin 2 'beat.admin@contoso.onmicrosoft.com'))
+        $script:states = @($script:members | ForEach-Object { [pscustomobject]@{ id = $_.id; accountEnabled = $true } })
+        Test-ThGlobalAdminCount | Should -BeTrue
+    }
+
+    It 'throws when neither userType nor a user principal name can be read' {
+        $script:members = @((New-Admin 1 'anna.admin@contoso.onmicrosoft.com'), (New-Admin 2 ''))
+        $script:states = @(
+            [pscustomobject]@{ id = $script:members[0].id; accountEnabled = $true; userType = 'Member'; userPrincipalName = 'anna.admin@contoso.onmicrosoft.com' }
+            [pscustomobject]@{ id = $script:members[1].id; accountEnabled = $true })
+        { Test-ThGlobalAdminCount } | Should -Throw -ExpectedMessage '*user type or user principal name*'
+    }
+}

@@ -204,6 +204,9 @@ $admin5 = User 5 'Elena Admin'; $breakGlassUser = User 99 'Emergency Access'
 # A B2B guest from another tenant with the Global Administrator role.
 $guestAdmin = User 50 'Gina Guest'
 $guestAdmin.userPrincipalName = 'gina.guest_fabrikam.com#EXT#@contoso.onmicrosoft.com'
+# An external account with userType Member (a converted B2B guest or a cross-tenant synced user).
+$externalAdmin = User 51 'Xaver External'
+$externalAdmin.userPrincipalName = 'xaver.external_fabrikam.com#EXT#@contoso.onmicrosoft.com'
 $breakGlassUser.id = $breakGlass
 $wellAdmins = @($admin1, $admin2, $breakGlassUser, $adminGroup)
 $wellGroupMembers = @($admin3)
@@ -250,6 +253,7 @@ switch ($Pack) {
             'pim-time-bound'       = @{ P1 = $true; P2 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); TimeBound = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
             'service-principal-admin' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2, $breakGlassUser, $automation); Consent = @(); Guests = $restrictedGuests }
             'guest-admin'          = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $guestAdmin); Consent = @(); Guests = $restrictedGuests }
+            'external-member-admin' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $externalAdmin); MemberType = @($externalAdmin.id); Consent = @(); Guests = $restrictedGuests }
             'guest-admin-over-maximum' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($wellAdmins + $guestAdmin); GroupMembers = $wellGroupMembers; Consent = @(); Guests = $restrictedGuests }
             'guest-admin-extra'    = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2, $guestAdmin); NoUserType = @($guestAdmin.id); Consent = @(); Guests = $restrictedGuests }
         }
@@ -339,7 +343,7 @@ foreach ($name in $scenarios.Keys) {
         $guest = $user.userPrincipalName -like '*#EXT#*'
         $body = [ordered]@{
             '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#users(id,accountEnabled,userType,userPrincipalName)/$entity'
-            id = $user.id; accountEnabled = $on; userType = $(if ($guest) { 'Guest' } else { 'Member' }); userPrincipalName = $user.userPrincipalName
+            id = $user.id; accountEnabled = $on; userType = $(if ($guest -and $user.id -notin $s.MemberType) { 'Guest' } else { 'Member' }); userPrincipalName = $user.userPrincipalName
         }
         if ($user.id -in $s.NoState) { $body.Remove('accountEnabled') }
         if ($user.id -in $s.NoUserType) { $body.Remove('userType') }
