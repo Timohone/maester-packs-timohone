@@ -28,11 +28,13 @@ Test IDs are `MP.<code>.<number>`, numbered from 1001 in the order tests are add
 | Path | Contents |
 | --- | --- |
 | `<folder>/` | One pack: `maester-pack.json`, `maester-pack.guide.json`, `README.md`, `helpers/`, `tests/` |
-| `<folder>/tests/` | `suite.json`, `frameworks/<key>.json` (copied from [swiss-controls](https://github.com/Timohone/swiss-controls)) and one `Test.<ID>.ps1` + `Test.<ID>.md` per check |
+| `shared/helpers/` | The check logic and helpers of all packs. Edit them only here; every pack's `helpers/` is a copy |
+| `<folder>/tests/` | `suite.json`, `frameworks/<key>.json` (copied from [swiss-controls](https://github.com/Timohone/swiss-controls)) and one `Test.<ID>.ps1` + `Test.<ID>.md` per check; a `Test.<ID>.ps1` holds the test's metadata and calls a shared helper |
 | `fixtures/<folder>/<scenario>/` | Mock Graph data: `scenario.json` (the result each test must have), `index.json` and `graph/` |
-| `tests/` | Pester tests: the scenarios replayed against each pack, and tests of the helpers. Not installed with any pack |
-| `tools/Test-Pack.ps1` | The pack checks CI runs |
-| `tools/Build-Fixtures.ps1` | Writes the Graph fixtures of the ikt-ms scenarios (`scenario.json` is kept by hand) |
+| `tests/` | Pester tests: the scenarios replayed against each pack, tests of the helpers, and a check that the helper copies match. Not installed with any pack |
+| `tools/Sync-Helpers.ps1` | Copies `shared/helpers` into every pack; `-Check` lists copies that differ |
+| `tools/Test-Pack.ps1` | The pack checks CI runs, for every pack |
+| `tools/Build-Fixtures.ps1` | Writes the Graph fixtures of a pack's scenarios (`-Pack`; `scenario.json` is kept by hand) |
 
 ## Develop
 
@@ -40,8 +42,9 @@ Test IDs are `MP.<code>.<number>`, numbered from 1001 in the order tests are add
 # 3.1.0 is not stable yet: use the build the packs are tested with, and '[3.1.0,4.0.0)' once it is.
 Install-PSResource Maester -Version 3.1.0-rc04 -Prerelease
 Install-PSResource Pester
-./tools/Test-Pack.ps1          # Test-MtPack: valid, Low risk, no findings; framework file matches swiss-controls
-Invoke-Pester ./tests          # replays every scenario under fixtures/ against the pack
+./tools/Sync-Helpers.ps1       # after editing shared/helpers: copy them into every pack (-Check only compares)
+./tools/Test-Pack.ps1          # every pack: Test-MtPack valid, Low risk, no findings; framework files match swiss-controls
+Invoke-Pester ./tests          # replays every scenario under fixtures/ against its pack
 ```
 
 Every test ships with mock data: a scenario in which it passes and one in which it fails, both listed in the
@@ -72,7 +75,8 @@ To update the framework file, copy the published catalogue of swiss-controls and
 Copy-Item ../swiss-controls/dist/maester/ch-ikt-ms.json ikt-ms/tests/frameworks/ch-ikt-ms.json
 ```
 
-The ikt-ms fixtures are generated: change a scenario in `tools/Build-Fixtures.ps1`, run it, then run the tests.
+The fixtures are generated: change a scenario in `tools/Build-Fixtures.ps1`, run it with `-Pack <folder>`, then run
+the tests.
 Hand-made fixtures use fake IDs starting with `fa4efa4e` and the domain `contoso.onmicrosoft.com`. Never commit a
 `.salt` file from a recording.
 

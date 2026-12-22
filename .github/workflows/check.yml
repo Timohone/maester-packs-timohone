@@ -1,6 +1,6 @@
-# Checks the packs on each push and pull request: tools/Test-Pack.ps1 (Test-MtPack valid with Low risk and no
-# findings, framework file identical to the published catalogue) and the Pester tests, which replay the mock data
-# in fixtures/ against every test.
+# Checks the packs on each push and pull request: tools/Sync-Helpers.ps1 -Check (every pack's helpers are copies of
+# shared/helpers), tools/Test-Pack.ps1 (Test-MtPack valid with Low risk and no findings, framework files identical to
+# the published catalogue) and the Pester tests, which replay the mock data in fixtures/ against every test.
 name: Check packs
 
 on:
@@ -26,7 +26,11 @@ jobs:
           Install-PSResource -Name Pester -Version '[5.7.0,7.0.0)' -TrustRepository -Quiet
           Get-InstalledPSResource Maester, Pester | Format-Table Name, Version
 
-      - name: Check the pack
+      - name: Check the helper copies
+        shell: pwsh
+        run: ./tools/Sync-Helpers.ps1 -Check
+
+      - name: Check the packs
         shell: pwsh
         run: ./tools/Test-Pack.ps1
 

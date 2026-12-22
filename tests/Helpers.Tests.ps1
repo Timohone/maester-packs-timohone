@@ -1,9 +1,9 @@
 #Requires -Modules Pester
 
 BeforeAll {
-    . (Join-Path $PSScriptRoot '../ikt-ms/helpers/Test-ThCaRequiresMfa.ps1')
-    . (Join-Path $PSScriptRoot '../ikt-ms/helpers/Test-ThCaAppliesToAll.ps1')
-    . (Join-Path $PSScriptRoot '../ikt-ms/helpers/Get-ThEnabledCaPolicy.ps1')
+    . (Join-Path $PSScriptRoot '../shared/helpers/Test-ThCaRequiresMfa.ps1')
+    . (Join-Path $PSScriptRoot '../shared/helpers/Test-ThCaAppliesToAll.ps1')
+    . (Join-Path $PSScriptRoot '../shared/helpers/Get-ThEnabledCaPolicy.ps1')
 
     # An error as Graph throws it: an exception whose Response carries the status code.
     function New-GraphError([string] $Status) {

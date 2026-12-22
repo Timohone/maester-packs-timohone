@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Writes the hand-made Graph fixtures of every ikt-ms scenario under fixtures/ikt-ms and updates their index.json.
+    Writes the hand-made Graph fixtures of every scenario of a pack under fixtures/<pack> and updates their index.json.
 
 .DESCRIPTION
     The fixtures are fake data (IDs starting with fa4efa4e, domain contoso.onmicrosoft.com) in the shapes of the
@@ -8,11 +8,22 @@
     (the expected results) is maintained by hand. Every Graph collection is written as a JSON array: wrap an array
     chosen in an if with ', @(...)', or PowerShell unrolls it.
 
+    The builders (tenant, licences, policies, users, role assignments) are shared; each pack has its own section of
+    scenarios below. To add a pack, add it to the ValidateSet of Pack and give it a section.
+
+.PARAMETER Pack
+    The pack folder whose scenarios are written.
+
 .EXAMPLE
-    ./tools/Build-Fixtures.ps1
+    ./tools/Build-Fixtures.ps1 -Pack ikt-ms
 #>
 [CmdletBinding()]
-param([string] $Root = (Join-Path (Split-Path -Parent $PSScriptRoot) 'fixtures/ikt-ms'))
+param(
+    [ValidateSet('ikt-ms')]
+    [string] $Pack = 'ikt-ms',
+
+    [string] $Root = (Join-Path (Split-Path -Parent $PSScriptRoot) "fixtures/$Pack")
+)
 Import-Module Maester -MinimumVersion 3.1
 $ErrorActionPreference = 'Stop'
 $tenant = 'fa4efa4e-0000-4000-8000-000000000000'
@@ -193,34 +204,38 @@ $wellGroupMembers = @($admin3)
 $wellTenant = @{ Admins = $wellAdmins; GroupMembers = $wellGroupMembers; Consent = @(); Guests = $restrictedGuests }
 
 $common = @{ Path = $Root }
-$scenarios = @{
-    'well-configured'      = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
-    'badly-configured'     = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabledForReportingButNotEnforced'); Admins = @($admin1, $automation); Consent = @('microsoft-user-default-legacy'); Guests = $memberGuests }
-    'security-defaults'    = @{ P1 = $false; SD = $true; Admins = @($admin1, $breakGlassUser); Consent = @('microsoft-user-default-low'); Guests = $limitedGuests }
-    'free-nothing'         = @{ P1 = $false; SD = $false; Ca403 = $true; Admins = @($admin1, $admin2, $admin3, $admin4, $admin5); Consent = @('fa4efa4e-custom-consent'); Guests = $limitedGuests }
-    'risk-only-mfa'        = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
-    'location-limited-mfa' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
-    'licence-unreadable'   = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Sku403 = $true } + $wellTenant
-    'admin-role-excluded'  = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
-    'legacy-auth-not-blocked' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
-    'disabled-admin'       = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); Disabled = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
-    'admin-state-unreadable' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); NoState = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
-    'pim-time-bound'       = @{ P1 = $true; P2 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); TimeBound = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
-    'service-principal-admin' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2, $breakGlassUser, $automation); Consent = @(); Guests = $restrictedGuests }
+switch ($Pack) {
+    'ikt-ms' {
+        $scenarios = @{
+            'well-configured'      = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
+            'badly-configured'     = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabledForReportingButNotEnforced'); Admins = @($admin1, $automation); Consent = @('microsoft-user-default-legacy'); Guests = $memberGuests }
+            'security-defaults'    = @{ P1 = $false; SD = $true; Admins = @($admin1, $breakGlassUser); Consent = @('microsoft-user-default-low'); Guests = $limitedGuests }
+            'free-nothing'         = @{ P1 = $false; SD = $false; Ca403 = $true; Admins = @($admin1, $admin2, $admin3, $admin4, $admin5); Consent = @('fa4efa4e-custom-consent'); Guests = $limitedGuests }
+            'risk-only-mfa'        = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
+            'location-limited-mfa' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
+            'licence-unreadable'   = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Sku403 = $true } + $wellTenant
+            'admin-role-excluded'  = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
+            'legacy-auth-not-blocked' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
+            'disabled-admin'       = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); Disabled = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
+            'admin-state-unreadable' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); NoState = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
+            'pim-time-bound'       = @{ P1 = $true; P2 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); TimeBound = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
+            'service-principal-admin' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2, $breakGlassUser, $automation); Consent = @(); Guests = $restrictedGuests }
+        }
+        $risky = $scenarios['risk-only-mfa'].Ca.value[0]
+        $risky.displayName = 'CA001: Require MFA for risky sign-ins'
+        $risky.conditions.signInRiskLevels = @('high', 'medium')
+        $located = $scenarios['location-limited-mfa'].Ca.value[0]
+        $located.displayName = 'CA001: Require MFA outside trusted locations'
+        $located.conditions.locations = [ordered]@{ includeLocations = @('All'); excludeLocations = @('AllTrusted') }
+        $withoutAdmins = $scenarios['admin-role-excluded'].Ca.value[0]
+        $withoutAdmins.displayName = 'CA001: Require MFA for all users except administrators'
+        $withoutAdmins.conditions.users.excludeRoles = @($globalAdmin)
+        $scenarios['admin-role-excluded'].Ca.value[1].state = 'disabled'
+        $legacy = $scenarios['legacy-auth-not-blocked'].Ca.value[2]
+        $legacy.displayName = 'CA003: Require MFA for legacy authentication'
+        $legacy.grantControls = Grant @('mfa')
+    }
 }
-$risky = $scenarios['risk-only-mfa'].Ca.value[0]
-$risky.displayName = 'CA001: Require MFA for risky sign-ins'
-$risky.conditions.signInRiskLevels = @('high', 'medium')
-$located = $scenarios['location-limited-mfa'].Ca.value[0]
-$located.displayName = 'CA001: Require MFA outside trusted locations'
-$located.conditions.locations = [ordered]@{ includeLocations = @('All'); excludeLocations = @('AllTrusted') }
-$withoutAdmins = $scenarios['admin-role-excluded'].Ca.value[0]
-$withoutAdmins.displayName = 'CA001: Require MFA for all users except administrators'
-$withoutAdmins.conditions.users.excludeRoles = @($globalAdmin)
-$scenarios['admin-role-excluded'].Ca.value[1].state = 'disabled'
-$legacy = $scenarios['legacy-auth-not-blocked'].Ca.value[2]
-$legacy.displayName = 'CA003: Require MFA for legacy authentication'
-$legacy.grantControls = Grant @('mfa')
 foreach ($name in $scenarios.Keys) {
     $s = $scenarios[$name]
     $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/organization' -Response (Org $s.P1) -Note 'Tenant context of every run.'
