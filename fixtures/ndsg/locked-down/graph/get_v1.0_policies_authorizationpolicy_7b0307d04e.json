@@ -1,0 +1,34 @@
+{
+  "note": "User consent: off. Guest role 2af84b1e-32c8-42b7-82bc-daa82404023b. Invites from none.",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/policies/authorizationpolicy",
+    "key": "GET v1.0/policies/authorizationpolicy"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#policies/authorizationPolicy/$entity",
+      "allowEmailVerifiedUsersToJoinOrganization": false,
+      "allowInvitesFrom": "none",
+      "allowUserConsentForRiskyApps": null,
+      "allowedToSignUpEmailBasedSubscriptions": true,
+      "allowedToUseSSPR": true,
+      "blockMsolPowerShell": false,
+      "defaultUserRolePermissions": {
+        "allowedToCreateApps": false,
+        "allowedToCreateSecurityGroups": true,
+        "allowedToCreateTenants": false,
+        "allowedToReadBitlockerKeysForOwnedDevice": true,
+        "allowedToReadOtherUsers": true,
+        "permissionGrantPoliciesAssigned": [
+          "ManagePermissionGrantsForOwnedResource.microsoft-dynamically-managed-permissions-for-team"
+        ]
+      },
+      "description": "Used to manage authorization related settings across the company.",
+      "displayName": "Authorization Policy",
+      "guestUserRoleId": "2af84b1e-32c8-42b7-82bc-daa82404023b",
+      "id": "authorizationPolicy"
+    }
+  }
+}

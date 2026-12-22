@@ -1,0 +1,19 @@
+{
+  "name": "badly-configured",
+  "description": "Entra ID P1 with report-only Conditional Access policies, the legacy user consent policy, everyone can invite guests, SharePoint allows Anyone links.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.NDSG.1001": "Failed",
+    "MP.TH.NDSG.1002": "Failed",
+    "MP.TH.NDSG.1003": "Failed",
+    "MP.TH.NDSG.1004": "Failed",
+    "MP.TH.NDSG.1005": "Failed",
+    "MP.TH.NDSG.1006": "Skipped"
+  }
+}

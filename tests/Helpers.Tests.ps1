@@ -4,6 +4,8 @@ BeforeAll {
     . (Join-Path $PSScriptRoot '../shared/helpers/Test-ThCaRequiresMfa.ps1')
     . (Join-Path $PSScriptRoot '../shared/helpers/Test-ThCaAppliesToAll.ps1')
     . (Join-Path $PSScriptRoot '../shared/helpers/Get-ThEnabledCaPolicy.ps1')
+    . (Join-Path $PSScriptRoot '../shared/helpers/Test-ThGuestInvitesRestricted.ps1')
+    . (Join-Path $PSScriptRoot '../shared/helpers/Test-ThSharePointAnonymousLinksOff.ps1')
 
     # An error as Graph throws it: an exception whose Response carries the status code.
     function New-GraphError([string] $Status) {
@@ -131,5 +133,86 @@ Describe 'Get-ThEnabledCaPolicy' {
     It 'throws any other failure to read the licences' {
         function Get-MtLicenseInformation { throw (New-GraphError 'InternalServerError') }
         { Get-ThEnabledCaPolicy } | Should -Throw
+    }
+}
+
+Describe 'Test-ThGuestInvitesRestricted' {
+    BeforeAll {
+        function Add-MtTestResultDetail([string] $Result, [switch] $Investigate) { $script:detail = @{ Result = $Result; Investigate = $Investigate.IsPresent } }
+        function Invoke-MtGraphRequest([string] $RelativeUri, [string] $ApiVersion) {
+            if ($RelativeUri -ne 'policies/authorizationPolicy') { throw "Unexpected request $RelativeUri" }
+            $script:policy
+        }
+    }
+    BeforeEach { $script:detail = $null }
+
+    It 'is <Expected> for allowInvitesFrom <Value>' -ForEach @(
+        @{ Value = 'none'; Expected = $true; Investigate = $false }
+        @{ Value = 'adminsAndGuestInviters'; Expected = $true; Investigate = $false }
+        @{ Value = 'adminsGuestInvitersAndAllMembers'; Expected = $null; Investigate = $true }
+        @{ Value = 'everyone'; Expected = $false; Investigate = $false }
+        @{ Value = 'unknownFutureValue'; Expected = $false; Investigate = $false }
+    ) {
+        $script:policy = [pscustomobject]@{ id = 'authorizationPolicy'; allowInvitesFrom = $Value }
+        Test-ThGuestInvitesRestricted | Should -Be $Expected
+        $script:detail.Investigate | Should -Be $Investigate
+    }
+
+    It 'throws for <Case>' -ForEach @(
+        @{ Case = 'no allowInvitesFrom'; Policy = [pscustomobject]@{ id = 'authorizationPolicy' } }
+        @{ Case = 'allowInvitesFrom null'; Policy = [pscustomobject]@{ id = 'authorizationPolicy'; allowInvitesFrom = $null } }
+        @{ Case = 'no policy'; Policy = $null }
+    ) {
+        $script:policy = $Policy
+        { Test-ThGuestInvitesRestricted } | Should -Throw -ExpectedMessage '*allowInvitesFrom*'
+    }
+}
+
+Describe 'Test-ThSharePointAnonymousLinksOff' {
+    BeforeAll {
+        function Add-MtTestResultDetail([string] $Result, [string] $SkippedBecause, [string] $SkippedCustomReason) {
+            $script:detail = @{ Result = $Result; SkippedBecause = $SkippedBecause; Reason = $SkippedCustomReason }
+        }
+        function Invoke-MtGraphRequest([string] $RelativeUri, [string] $ApiVersion) {
+            if ($RelativeUri -ne 'admin/sharepoint/settings') { throw "Unexpected request $RelativeUri" }
+            if ($script:failure) { throw $script:failure }
+            $script:settings
+        }
+    }
+    BeforeEach { $script:detail = $null; $script:failure = $null }
+
+    It 'is <Expected> for sharingCapability <Value>' -ForEach @(
+        @{ Value = 'disabled'; Expected = $true }
+        @{ Value = 'existingExternalUserSharingOnly'; Expected = $true }
+        @{ Value = 'externalUserSharingOnly'; Expected = $true }
+        @{ Value = 'externalUserAndGuestSharing'; Expected = $false }
+    ) {
+        $script:settings = [pscustomobject]@{ sharingCapability = $Value }
+        Test-ThSharePointAnonymousLinksOff | Should -BeExactly $Expected
+        $script:detail.SkippedBecause | Should -BeNullOrEmpty
+    }
+
+    It 'throws for <Case>' -ForEach @(
+        @{ Case = 'no sharingCapability'; Settings = [pscustomobject]@{ isLoopEnabled = $true } }
+        @{ Case = 'sharingCapability null'; Settings = [pscustomobject]@{ sharingCapability = $null } }
+        @{ Case = 'an unknown sharingCapability'; Settings = [pscustomobject]@{ sharingCapability = 'unknownFutureValue' } }
+        @{ Case = 'no settings'; Settings = $null }
+    ) {
+        $script:settings = $Settings
+        { Test-ThSharePointAnonymousLinksOff } | Should -Throw -ExpectedMessage '*sharingCapability*'
+    }
+
+    It 'skips with a reason when the settings answer <Status>' -ForEach @(
+        @{ Status = 'Forbidden' }, @{ Status = '403' }, @{ Status = 'NotFound' }, @{ Status = '404' }
+    ) {
+        $script:failure = New-GraphError $Status
+        Test-ThSharePointAnonymousLinksOff | Should -BeNullOrEmpty
+        $script:detail.SkippedBecause | Should -Be 'Custom'
+        $script:detail.Reason | Should -Not -BeNullOrEmpty
+    }
+
+    It 'throws any other failure (<Status>)' -ForEach @(@{ Status = 'InternalServerError' }, @{ Status = 'Unauthorized' }) {
+        $script:failure = New-GraphError $Status
+        { Test-ThSharePointAnonymousLinksOff } | Should -Throw
     }
 }

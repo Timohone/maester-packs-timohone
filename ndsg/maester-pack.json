@@ -1,0 +1,35 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-1.0.json",
+  "Id": "timohone.ndsg",
+  "Guid": "4a6889fa-cfb9-4689-8244-3ab98b150be7",
+  "Name": "nDSG / DSV (Schweiz) – Microsoft 365",
+  "Description": "Checks Microsoft 365 settings that support the data security requirements of the Swiss Federal Act on Data Protection (nDSG/DSG) and the Data Protection Ordinance (DSV). Each test names the articles it supports.",
+  "Version": "0.1.0",
+  "Publisher": "timohone",
+  "License": "MIT",
+  "Homepage": "https://github.com/Timohone/maester-packs-timohone/tree/main/ndsg",
+  "Support": "https://github.com/Timohone/maester-packs-timohone/issues",
+  "RequiresMaester": ">=3.1",
+  "Code": "TH.NDSG",
+  "Suites": [
+    "tests"
+  ],
+  "Helpers": [
+    "helpers"
+  ],
+  "Guide": "maester-pack.guide.json",
+  "Uses": {
+    "Services": [
+      "Graph",
+      "ExchangeOnline"
+    ],
+    "GraphScopes": [
+      "Policy.Read.All",
+      "Directory.Read.All",
+      "SharePointTenantSettings.Read.All"
+    ],
+    "TenantWrites": [],
+    "Network": [],
+    "Modules": []
+  }
+}

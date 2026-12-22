@@ -1,0 +1,19 @@
+{
+  "name": "members-can-invite",
+  "description": "As well-configured, but all member users can invite guests.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.NDSG.1001": "Passed",
+    "MP.TH.NDSG.1002": "Passed",
+    "MP.TH.NDSG.1003": "Passed",
+    "MP.TH.NDSG.1004": "Investigate",
+    "MP.TH.NDSG.1005": "Passed",
+    "MP.TH.NDSG.1006": "Skipped"
+  }
+}

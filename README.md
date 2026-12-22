@@ -11,6 +11,7 @@ are tested only against mock data.
 | Pack | Folder | Code | Checks | Status |
 | --- | --- | --- | --- | --- |
 | IKT-Minimalstandard (Schweiz) – Microsoft Entra ID | [ikt-ms](ikt-ms/README.md) | `TH.IKT` | Entra ID against measures of the IKT-Minimalstandard 2023 | Preview, not released |
+| nDSG / DSV (Schweiz) – Microsoft 365 | [ndsg](ndsg/README.md) | `TH.NDSG` | Microsoft 365 settings that support data security under DSG Art. 8 and DSV Art. 3 and 4 | Preview, not released |
 
 ## Install and run
 
@@ -48,7 +49,9 @@ Invoke-Pester ./tests          # replays every scenario under fixtures/ against 
 ```
 
 Every test ships with mock data: a scenario in which it passes and one in which it fails, both listed in the
-scenarios' `expectations`. To work on one test offline:
+scenarios' `expectations`. A test that needs a service other than Graph (its `Service` attribute), such as the
+audit log test on Exchange Online, is skipped in replay: it is `Skipped` in every scenario, and
+`tests/NonGraphTests.Tests.ps1` runs it with a mocked `Get-MtExo` instead. To work on one test offline:
 
 ```powershell
 Enable-MtGraphFixture -Mode Replay -Path ./fixtures/ikt-ms -Scenario well-configured

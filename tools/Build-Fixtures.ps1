@@ -16,10 +16,13 @@
 
 .EXAMPLE
     ./tools/Build-Fixtures.ps1 -Pack ikt-ms
+
+.EXAMPLE
+    ./tools/Build-Fixtures.ps1 -Pack ndsg
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('ikt-ms')]
+    [ValidateSet('ikt-ms', 'ndsg')]
     [string] $Pack = 'ikt-ms',
 
     [string] $Root = (Join-Path (Split-Path -Parent $PSScriptRoot) "fixtures/$Pack")
@@ -120,14 +123,14 @@ function CaSet($state) {
     }
 }
 
-function AuthzPolicy([string[]] $selfConsent, [string] $guestRoleId) {
+function AuthzPolicy([string[]] $selfConsent, [string] $guestRoleId, [string] $invitesFrom = 'everyone') {
     $grants = @(@($selfConsent | Where-Object { $_ } | ForEach-Object { "ManagePermissionGrantsForSelf.$_" }) +
         'ManagePermissionGrantsForOwnedResource.microsoft-dynamically-managed-permissions-for-team')
     [ordered]@{
         '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#policies/authorizationPolicy/$entity'
         id = 'authorizationPolicy'; displayName = 'Authorization Policy'
         description = 'Used to manage authorization related settings across the company.'
-        allowInvitesFrom = 'everyone'; allowedToSignUpEmailBasedSubscriptions = $true; allowedToUseSSPR = $true
+        allowInvitesFrom = $invitesFrom; allowedToSignUpEmailBasedSubscriptions = $true; allowedToUseSSPR = $true
         allowEmailVerifiedUsersToJoinOrganization = $false; allowUserConsentForRiskyApps = $null; blockMsolPowerShell = $false
         guestUserRoleId = $guestRoleId
         defaultUserRolePermissions = [ordered]@{
@@ -203,6 +206,28 @@ $wellAdmins = @($admin1, $admin2, $breakGlassUser, $adminGroup)
 $wellGroupMembers = @($admin3)
 $wellTenant = @{ Admins = $wellAdmins; GroupMembers = $wellGroupMembers; Consent = @(); Guests = $restrictedGuests }
 
+# Tenant-level SharePoint and OneDrive settings (v1.0 sharepointSettings, as GET admin/sharepoint/settings returns it).
+function SpoSettings([string] $sharingCapability) {
+    [ordered]@{
+        '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#admin/sharepoint/settings/$entity'
+        allowedDomainGuidsForSyncApp = @(); availableManagedPathsForSiteCreation = @('/sites/', '/teams/')
+        deletedUserPersonalSiteRetentionPeriodInDays = 30; excludedFileExtensionsForSyncApp = @()
+        idleSessionSignOut = [ordered]@{ isEnabled = $false; warnAfterInSeconds = 0; signOutAfterInSeconds = 0 }
+        imageTaggingOption = 'basic'; isCommentingOnSitePagesEnabled = $true; isFileActivityNotificationEnabled = $true
+        isLegacyAuthProtocolsEnabled = $false; isLoopEnabled = $true; isMacSyncAppEnabled = $true
+        isRequireAcceptingUserToMatchInvitedUserEnabled = $true; isResharingByExternalUsersEnabled = $false
+        isSharePointMobileNotificationEnabled = $true; isSharePointNewsfeedEnabled = $true; isSiteCreationEnabled = $true
+        isSiteCreationUIEnabled = $true; isSitePagesCreationEnabled = $true; isSitesStorageLimitAutomatic = $true
+        isSyncButtonHiddenOnPersonalSite = $false; isUnmanagedSyncAppForTenantRestricted = $false
+        personalSiteDefaultStorageLimitInMB = 1048576; sharingAllowedDomainList = @(); sharingBlockedDomainList = @()
+        sharingCapability = $sharingCapability; sharingDomainRestrictionMode = 'none'; siteCreationDefaultManagedPath = '/sites/'
+        siteCreationDefaultStorageLimitInMB = 26214400; tenantDefaultTimezone = '(UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna'
+    }
+}
+function GraphError([string] $code, [string] $message, [int] $n) {
+    [ordered]@{ error = [ordered]@{ code = $code; message = $message; innerError = [ordered]@{ date = '2026-12-22T10:00:00'; 'request-id' = ('fa4efa4e-0000-4000-8000-0000000008{0:d2}' -f $n); 'client-request-id' = ('fa4efa4e-0000-4000-8000-0000000009{0:d2}' -f $n) } } }
+}
+
 $common = @{ Path = $Root }
 switch ($Pack) {
     'ikt-ms' {
@@ -235,6 +260,23 @@ switch ($Pack) {
         $legacy.displayName = 'CA003: Require MFA for legacy authentication'
         $legacy.grantControls = Grant @('mfa')
     }
+    'ndsg' {
+        # No admin test in this pack, so no role assignments. Spo is the sharingCapability, SpoStatus an error answer.
+        $well = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Consent = @(); Guests = $limitedGuests; Invites = 'adminsAndGuestInviters'; Spo = 'externalUserSharingOnly' }
+        $scenarios = @{
+            'well-configured'    = $well.Clone()
+            'locked-down'        = @{ P1 = $false; SD = $true; Consent = @(); Guests = $restrictedGuests; Invites = 'none'; Spo = 'disabled' }
+            'existing-guests-only' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Consent = @(); Guests = $limitedGuests; Invites = 'adminsAndGuestInviters'; Spo = 'existingExternalUserSharingOnly' }
+            'badly-configured'   = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabledForReportingButNotEnforced'); Consent = @('microsoft-user-default-legacy'); Guests = $memberGuests; Invites = 'everyone'; Spo = 'externalUserAndGuestSharing' }
+            'free-nothing'       = @{ P1 = $false; SD = $false; Ca403 = $true; Consent = @('fa4efa4e-custom-consent'); Guests = $limitedGuests; Invites = 'everyone'; Spo = 'externalUserAndGuestSharing' }
+            'members-can-invite' = $well.Clone()
+            'no-sharepoint'      = $well.Clone()
+            'sharepoint-unreadable' = $well.Clone()
+        }
+        $scenarios['members-can-invite'].Invites = 'adminsGuestInvitersAndAllMembers'
+        $scenarios['no-sharepoint'].Spo = $null; $scenarios['no-sharepoint'].SpoStatus = 404
+        $scenarios['sharepoint-unreadable'].Spo = $null; $scenarios['sharepoint-unreadable'].SpoStatus = 403
+    }
 }
 foreach ($name in $scenarios.Keys) {
     $s = $scenarios[$name]
@@ -257,8 +299,21 @@ foreach ($name in $scenarios.Keys) {
             -Response ([ordered]@{ error = [ordered]@{ code = 'AccessDenied'; message = 'Tenant does not have a SKU required for this operation.'; innerError = [ordered]@{ date = '2026-12-22T10:00:00'; 'request-id' = 'fa4efa4e-0000-4000-8000-0000000000e1'; 'client-request-id' = 'fa4efa4e-0000-4000-8000-0000000000e2' } } }) `
             -Note 'Without Entra ID P1, listing Conditional Access policies can answer 403.'
     }
-    $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/policies/authorizationPolicy' -Response (AuthzPolicy $s.Consent $s.Guests) `
-        -Note "User consent: $(if ($s.Consent) { $s.Consent -join ', ' } else { 'off' }). Guest role $($s.Guests)."
+    $invites = if ($s.Invites) { $s.Invites } else { 'everyone' }
+    $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/policies/authorizationPolicy' -Response (AuthzPolicy $s.Consent $s.Guests $invites) `
+        -Note "User consent: $(if ($s.Consent) { $s.Consent -join ', ' } else { 'off' }). Guest role $($s.Guests).$(if ($s.Invites) { " Invites from $invites." })"
+    if ($s.Spo) {
+        $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/admin/sharepoint/settings' -Response (SpoSettings $s.Spo) -Note "SharePoint sharing: $($s.Spo)."
+    }
+    if ($s.SpoStatus -eq 404) {
+        $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/admin/sharepoint/settings' -StatusCode 404 `
+            -Response (GraphError 'itemNotFound' 'The tenant has no SharePoint Online.' 1) -Note 'A tenant without SharePoint Online.'
+    }
+    if ($s.SpoStatus -eq 403) {
+        $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/admin/sharepoint/settings' -StatusCode 403 `
+            -Response (GraphError 'accessDenied' 'Access denied.' 2) -Note 'The SharePoint settings cannot be read.'
+    }
+    if ($null -eq $s.Admins) { continue }
     if ($s.P2) {
         $null = New-MtGraphFixture @common -Scenario $name -Uri $pimUri -Response (ScheduleInstances $s.Admins $s.TimeBound) -Note 'Active Global Administrator assignments (PIM).'
     } else {

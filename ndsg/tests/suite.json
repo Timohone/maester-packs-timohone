@@ -1,0 +1,14 @@
+{
+  "Id": "TH.NDSG",
+  "Name": "nDSG / DSV (Schweiz) – Microsoft 365",
+  "Source": "Custom",
+  "RequiresMaester": "3.1",
+  "Frameworks": [
+    {
+      "Key": "ch-dsv"
+    },
+    {
+      "Key": "ch-dsg"
+    }
+  ]
+}

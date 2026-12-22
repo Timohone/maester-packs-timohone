@@ -1,0 +1,19 @@
+{
+  "name": "well-configured",
+  "description": "Entra ID P1 with enforced Conditional Access for MFA and legacy authentication, user consent off, guest invitations limited to administrators and guest inviters, SharePoint sharing with new and existing guests. The audit log test is skipped in replay (Exchange Online).",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.NDSG.1001": "Passed",
+    "MP.TH.NDSG.1002": "Passed",
+    "MP.TH.NDSG.1003": "Passed",
+    "MP.TH.NDSG.1004": "Passed",
+    "MP.TH.NDSG.1005": "Passed",
+    "MP.TH.NDSG.1006": "Skipped"
+  }
+}

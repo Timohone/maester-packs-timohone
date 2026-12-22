@@ -1,0 +1,51 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
+  "Summary": "Preview, not released yet. Checks Microsoft 365 settings that support the data security requirements of the Swiss nDSG (DSG Art. 8) and the DSV (Art. 3 and 4). It is not legal advice or a proof of compliance: a passing check covers only the setting it reads, and the logging duty of DSV Art. 4 applies only to certain processing. Every test is read-only and names the articles it supports, so the Maester report lists the results under them.",
+  "Prerequisites": [
+    {
+      "Text": "PowerShell 7.4 or later and Maester 3.1 or later."
+    },
+    {
+      "Text": "An account with the Global Reader role."
+    },
+    {
+      "Text": "Conditional Access needs Entra ID P1. Without it, the MFA tests pass only when security defaults are on."
+    },
+    {
+      "Text": "The unified audit log test needs a connection to Exchange Online; without it, Maester skips that test."
+    }
+  ],
+  "Connect": {
+    "Steps": [
+      {
+        "Text": "Connect Maester to Microsoft Graph and Exchange Online. Its default Graph scopes include everything this pack reads.",
+        "Command": "Connect-Maester -Service Graph, ExchangeOnline"
+      }
+    ]
+  },
+  "Run": {
+    "Commands": [
+      {
+        "Text": "Only this pack",
+        "Command": "Invoke-Maester -Pack TH.NDSG -SkipBuiltIn"
+      },
+      {
+        "Text": "Maester's tests and this pack",
+        "Command": "Invoke-Maester -Pack TH.NDSG"
+      }
+    ]
+  },
+  "AppOnly": {
+    "Supported": true,
+    "Methods": {
+      "Certificate": true,
+      "ClientSecret": true,
+      "ManagedIdentity": true,
+      "WorkloadIdentity": true
+    },
+    "Text": "Give the app the application permissions listed on this page, connect with Connect-MgGraph (and Connect-ExchangeOnline for the audit log test), and run Invoke-Maester -Pack TH.NDSG -SkipBuiltIn -SkipGraphConnect -NonInteractive."
+  },
+  "Support": {
+    "Pack": "https://github.com/Timohone/maester-packs-timohone/issues"
+  }
+}

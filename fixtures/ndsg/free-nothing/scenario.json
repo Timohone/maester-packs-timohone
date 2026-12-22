@@ -1,0 +1,19 @@
+{
+  "name": "free-nothing",
+  "description": "Entra ID Free without security defaults; Conditional Access answers 403. A custom user consent policy, everyone can invite guests, SharePoint allows Anyone links (the default of a new tenant).",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.NDSG.1001": "Failed",
+    "MP.TH.NDSG.1002": "Failed",
+    "MP.TH.NDSG.1003": "Failed",
+    "MP.TH.NDSG.1004": "Failed",
+    "MP.TH.NDSG.1005": "Failed",
+    "MP.TH.NDSG.1006": "Skipped"
+  }
+}

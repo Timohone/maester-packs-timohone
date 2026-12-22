@@ -1,0 +1,19 @@
+{
+  "name": "sharepoint-unreadable",
+  "description": "As well-configured, but the SharePoint settings answer 403.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.NDSG.1001": "Passed",
+    "MP.TH.NDSG.1002": "Passed",
+    "MP.TH.NDSG.1003": "Passed",
+    "MP.TH.NDSG.1004": "Passed",
+    "MP.TH.NDSG.1005": "Skipped",
+    "MP.TH.NDSG.1006": "Skipped"
+  }
+}

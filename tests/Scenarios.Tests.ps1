@@ -1,7 +1,8 @@
 #Requires -Modules Pester
 # Replays every fixture set under fixtures/<pack> against each pack (every folder with a maester-pack.json) and checks
-# each test's result against the scenario's expectations. Every test of a pack must pass in one scenario and fail in
-# another.
+# each test's result against the scenario's expectations. Every Graph test of a pack must pass in one scenario and fail
+# in another. A test that needs another service (its Service attribute names more than Graph) is skipped in replay,
+# so it must be Skipped in every scenario; tests/NonGraphTests.Tests.ps1 proves its Passed and Failed cases.
 
 BeforeDiscovery {
     $root = Join-Path $PSScriptRoot '..'
@@ -51,7 +52,7 @@ Describe '<Pack> scenario <Name>' -ForEach $scenarios {
 }
 
 Describe '<Pack> mock data coverage' -ForEach $packs {
-    It 'every test passes in one scenario and fails in another' {
+    It 'every Graph test passes in one scenario and fails in another; every other test is skipped in all' {
         $results = @{}
         $files = @(Get-ChildItem -LiteralPath $FixtureRoot -Filter scenario.json -Recurse)
         $files.Count | Should -BeGreaterThan 0 -Because "fixtures/$Pack needs scenarios"
@@ -59,9 +60,15 @@ Describe '<Pack> mock data coverage' -ForEach $packs {
             $expectations = (Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json).expectations
             foreach ($p in $expectations.PSObject.Properties) { $results[$p.Name] = @($results[$p.Name]) + $p.Value }
         }
-        $ids = @(Get-MtTest -Path $PackPath | ForEach-Object Id)
-        $ids.Count | Should -BeGreaterThan 0
-        foreach ($id in $ids) {
+        $tests = @(Get-MtTest -Path $PackPath)
+        $tests.Count | Should -BeGreaterThan 0
+        foreach ($test in $tests) {
+            $id = $test.Id
+            if (@($test.Service | Where-Object { $_ -ne 'Graph' }).Count -gt 0) {
+                @($results[$id] | Where-Object { $_ -ne 'Skipped' }) | Should -BeNullOrEmpty -Because "$id needs $($test.Service -join ', '), which replay skips"
+                $results[$id] | Should -Not -BeNullOrEmpty -Because "$id needs an expectation in every scenario"
+                continue
+            }
             $results[$id] | Should -Contain 'Passed' -Because "$id needs a scenario in which it passes"
             $results[$id] | Should -Contain 'Failed' -Because "$id needs a scenario in which it fails"
         }

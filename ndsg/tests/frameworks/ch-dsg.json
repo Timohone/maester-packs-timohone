@@ -1,0 +1,1949 @@
+{
+  "Framework": "ch-dsg",
+  "Name": "DSG",
+  "Version": "2025-07-07",
+  "Url": "https://fedlex.data.admin.ch/eli/cc/2022/491/20250707/de",
+  "Notes": "Requirement ids of Bundesgesetz vom 25. September 2020 über den Datenschutz (Datenschutzgesetz, DSG). Full text: https://raw.githubusercontent.com/Timohone/swiss-controls/main/dist/oscal/ch-dsg.json",
+  "Requirements": [
+    {
+      "Id": "art-1",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-1",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-1.lit-a",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-1.lit-b",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-2",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-2.lit-a",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-2.lit-b",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-2.lit-c",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-3",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-2.abs-4",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-3",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-3.abs-1",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-3.abs-2",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-4",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-4.abs-1",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-4.abs-2",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-4.abs-2.lit-a",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-4.abs-2.lit-b",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-4.abs-2.lit-c",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-4.abs-2.lit-d",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-4.abs-2.lit-e",
+      "Section": "1 Zweck und Geltungsbereich sowie Aufsichtsbehörde des Bundes"
+    },
+    {
+      "Id": "art-5",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-a",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-b",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-c",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-c.ziff-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-c.ziff-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-c.ziff-3",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-c.ziff-4",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-c.ziff-5",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-c.ziff-6",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-d",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-e",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-f",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-g",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-h",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-i",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-j",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-5.lit-k",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-3",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-4",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-5",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-6",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-7",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-7.lit-a",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-7.lit-b",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-6.abs-7.lit-c",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-7",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-7.abs-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-7.abs-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-7.abs-3",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-8",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-8.abs-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-8.abs-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-8.abs-3",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-9",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-9.abs-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-9.abs-1.lit-a",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-9.abs-1.lit-b",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-9.abs-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-9.abs-3",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-9.abs-4",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-2.lit-a",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-2.lit-b",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-3",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-3.lit-a",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-3.lit-b",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-3.lit-c",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-3.lit-d",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-10.abs-4",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-11",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-11.abs-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-11.abs-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-2.lit-a",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-2.lit-b",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-2.lit-c",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-2.lit-d",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-2.lit-e",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-2.lit-f",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-2.lit-g",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-3",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-4",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-12.abs-5",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-13",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-13.abs-1",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-13.abs-2",
+      "Section": "2.1 Begriffe und Grundsätze"
+    },
+    {
+      "Id": "art-14",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-14.abs-1",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-14.abs-1.lit-a",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-14.abs-1.lit-b",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-14.abs-1.lit-c",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-14.abs-1.lit-d",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-14.abs-2",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-14.abs-3",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-15",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-15.abs-1",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-15.abs-2",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-15.abs-3",
+      "Section": "2.2 Datenbearbeitung durch private Verantwortliche mit Sitz oder Wohnsitz im Ausland"
+    },
+    {
+      "Id": "art-16",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-16.abs-1",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-16.abs-2",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-16.abs-2.lit-a",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-16.abs-2.lit-b",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-16.abs-2.lit-c",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-16.abs-2.lit-d",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-16.abs-2.lit-e",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-16.abs-3",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-a",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-b",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-b.ziff-1",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-b.ziff-2",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-c",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-c.ziff-1",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-c.ziff-2",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-d",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-e",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-1.lit-f",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-17.abs-2",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-18",
+      "Section": "2.3 Bekanntgabe von Personendaten ins Ausland"
+    },
+    {
+      "Id": "art-19",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-19.abs-1",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-19.abs-2",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-19.abs-2.lit-a",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-19.abs-2.lit-b",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-19.abs-2.lit-c",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-19.abs-3",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-19.abs-4",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-19.abs-5",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-1",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-1.lit-a",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-1.lit-b",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-1.lit-c",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-1.lit-d",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-2",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-2.lit-a",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-2.lit-b",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3.lit-a",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3.lit-b",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3.lit-c",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3.lit-c.ziff-1",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3.lit-c.ziff-2",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3.lit-d",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3.lit-d.ziff-1",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-3.lit-d.ziff-2",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-20.abs-4",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-21",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-21.abs-1",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-21.abs-2",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-21.abs-3",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-21.abs-3.lit-a",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-21.abs-3.lit-b",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-21.abs-4",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-1",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-2",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-2.lit-a",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-2.lit-b",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-3",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-4",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-5",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-5.lit-a",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-5.lit-b",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-22.abs-5.lit-c",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-23",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-23.abs-1",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-23.abs-2",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-23.abs-3",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-23.abs-4",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-1",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-2",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-3",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-4",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-5",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-5.lit-a",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-5.lit-b",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-5.lit-c",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-5bis",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-24.abs-6",
+      "Section": "3 Pflichten des Verantwortlichen und des Auftragsbearbeiters"
+    },
+    {
+      "Id": "art-25",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-1",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-2",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-2.lit-a",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-2.lit-b",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-2.lit-c",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-2.lit-d",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-2.lit-e",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-2.lit-f",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-2.lit-g",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-3",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-4",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-5",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-6",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-25.abs-7",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-1",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-1.lit-a",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-1.lit-b",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-1.lit-c",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-2",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-2.lit-a",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-2.lit-a.ziff-1",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-2.lit-a.ziff-2",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-2.lit-b",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-2.lit-b.ziff-1",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-2.lit-b.ziff-2",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-3",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-26.abs-4",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-27",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-27.abs-1",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-27.abs-1.lit-a",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-27.abs-1.lit-b",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-27.abs-1.lit-c",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-27.abs-2",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-28",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-28.abs-1",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-28.abs-1.lit-a",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-28.abs-1.lit-b",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-28.abs-2",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-28.abs-3",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-29",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-29.abs-1",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-29.abs-2",
+      "Section": "4 Rechte der betroffenen Person"
+    },
+    {
+      "Id": "art-30",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-30.abs-1",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-30.abs-2",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-30.abs-2.lit-a",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-30.abs-2.lit-b",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-30.abs-2.lit-c",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-30.abs-3",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-1",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-a",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-b",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-c",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-c.ziff-1",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-c.ziff-2",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-c.ziff-3",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-c.ziff-4",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-d",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-e",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-e.ziff-1",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-e.ziff-2",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-e.ziff-3",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-31.abs-2.lit-f",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-1",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-1.lit-a",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-1.lit-b",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-2",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-2.lit-a",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-2.lit-b",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-2.lit-c",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-3",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-32.abs-4",
+      "Section": "5 Besondere Bestimmungen zur Datenbearbeitung durch private Personen"
+    },
+    {
+      "Id": "art-33",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-1",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-2",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-2.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-2.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-2.lit-c",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-3",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-3.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-3.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-4",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-4.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-4.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-34.abs-4.lit-c",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-35",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-35.abs-1",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-35.abs-1.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-35.abs-1.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-35.abs-1.lit-c",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-35.abs-2",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-35.abs-3",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-35.abs-4",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-1",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-2",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-2.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-2.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-2.lit-c",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-2.lit-d",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-2.lit-e",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-3",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-3.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-3.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-4",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-5",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-6",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-6.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-36.abs-6.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-37",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-37.abs-1",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-37.abs-2",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-37.abs-2.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-37.abs-2.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-37.abs-3",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-38",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-38.abs-1",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-38.abs-2",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-38.abs-2.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-38.abs-2.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-39",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-39.abs-1",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-39.abs-1.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-39.abs-1.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-39.abs-1.lit-c",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-39.abs-1.lit-d",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-39.abs-2",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-40",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-1",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-1.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-1.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-1.lit-c",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-2",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-2.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-2.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-3",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-3.lit-a",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-3.lit-b",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-3.lit-c",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-3.lit-d",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-4",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-5",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-41.abs-6",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-42",
+      "Section": "6 Besondere Bestimmungen zur Datenbearbeitung durch Bundesorgane"
+    },
+    {
+      "Id": "art-43",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-43.abs-1",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-43.abs-2",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-43.abs-3",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-43.abs-3bis",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-43.abs-4",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-43.abs-5",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-43.abs-6",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-44",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-44.abs-1",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-44.abs-2",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-44.abs-3",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-44.abs-3.lit-a",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-44.abs-3.lit-b",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-44a",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-45",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-46",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-47",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-47.abs-1",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-47.abs-2",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-47a",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-48",
+      "Section": "7.1 Organisation"
+    },
+    {
+      "Id": "art-49",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-49.abs-1",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-49.abs-2",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-49.abs-3",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-49.abs-4",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-50",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-50.abs-1",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-50.abs-1.lit-a",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-50.abs-1.lit-b",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-50.abs-1.lit-c",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-50.abs-1.lit-d",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-50.abs-2",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-50.abs-3",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-1",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-2",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-3",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-3.lit-a",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-3.lit-b",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-3.lit-c",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-3.lit-d",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-3.lit-e",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-3.lit-f",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-3.lit-g",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-4",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-51.abs-5",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-52",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-52.abs-1",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-52.abs-2",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-52.abs-3",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-53",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-53.abs-1",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-53.abs-2",
+      "Section": "7.2 Untersuchung von Verstössen gegen Datenschutzvorschriften"
+    },
+    {
+      "Id": "art-54",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-54.abs-1",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-54.abs-2",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-54.abs-2.lit-a",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-54.abs-2.lit-b",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-54.abs-2.lit-c",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-1",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-1.lit-a",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-1.lit-b",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-1.lit-c",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-1.lit-d",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-1.lit-e",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-a",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-b",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-c",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-c.ziff-1",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-c.ziff-2",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-d",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-e",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-f",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-2.lit-g",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-55.abs-3",
+      "Section": "7.3 Amtshilfe"
+    },
+    {
+      "Id": "art-56",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-57",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-57.abs-1",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-57.abs-2",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-1",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-1.lit-a",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-1.lit-b",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-1.lit-c",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-1.lit-d",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-1.lit-e",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-1.lit-f",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-1.lit-g",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-2",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-58.abs-3",
+      "Section": "7.4 Andere Aufgaben des EDÖB"
+    },
+    {
+      "Id": "art-59",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-59.abs-1",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-59.abs-1.lit-a",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-59.abs-1.lit-b",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-59.abs-1.lit-c",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-59.abs-1.lit-d",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-59.abs-1.lit-e",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-59.abs-2",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-59.abs-3",
+      "Section": "7.5 Gebühren"
+    },
+    {
+      "Id": "art-60",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-60.abs-1",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-60.abs-1.lit-a",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-60.abs-1.lit-b",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-60.abs-1.lit-b.ziff-1",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-60.abs-1.lit-b.ziff-2",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-60.abs-2",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-61",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-61.lit-a",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-61.lit-b",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-61.lit-c",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-62",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-62.abs-1",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-62.abs-2",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-62.abs-3",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-63",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-64",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-64.abs-1",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-64.abs-2",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-65",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-65.abs-1",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-65.abs-2",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-66",
+      "Section": "8 Strafbestimmungen"
+    },
+    {
+      "Id": "art-67",
+      "Section": "9 Abschluss von Staatsverträgen"
+    },
+    {
+      "Id": "art-67.lit-a",
+      "Section": "9 Abschluss von Staatsverträgen"
+    },
+    {
+      "Id": "art-67.lit-b",
+      "Section": "9 Abschluss von Staatsverträgen"
+    },
+    {
+      "Id": "art-68",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-69",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-70",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-71",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-72",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-72.abs-1",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-72.abs-2",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-72a",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-73",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-74",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-74.abs-1",
+      "Section": "10 Schlussbestimmungen"
+    },
+    {
+      "Id": "art-74.abs-2",
+      "Section": "10 Schlussbestimmungen"
+    }
+  ]
+}
