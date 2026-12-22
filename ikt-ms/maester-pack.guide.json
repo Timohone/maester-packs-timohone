@@ -1,12 +1,12 @@
 {
   "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
-  "Summary": "Preview, not released yet. Checks Microsoft Entra ID against measures of the Swiss IKT-Minimalstandard. Every test is read-only and names the measure it supports, so the Maester report lists the results under the standard's measures.",
+  "Summary": "Preview, not released yet. Checks Microsoft Entra ID against measures of the Swiss IKT-Minimalstandard. It is not legal advice or a proof of compliance: a passing check covers only the setting it reads. Every test is read-only and names the measure it supports, so the Maester report lists the results under the standard's measures.",
   "Prerequisites": [
     {
       "Text": "PowerShell 7.4 or later and Maester 3.1 or later."
     },
     {
-      "Text": "An account with the Global Reader role. It is not legal advice or a proof of compliance: a passing check covers only the setting it reads."
+      "Text": "An account with the Global Reader role."
     },
     {
       "Text": "Conditional Access needs Entra ID P1. Without it, the MFA tests pass only when security defaults are on."
