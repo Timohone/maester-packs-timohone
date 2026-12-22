@@ -1,0 +1,56 @@
+{
+  "note": "Active Global Administrator assignments.",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/rolemanagement/directory/roleassignments?$filter=roleDefinitionId eq '62e90394-69f5-4237-9190-012177145e10'&expand=principal",
+    "key": "GET v1.0/rolemanagement/directory/roleassignments?$filter=roleDefinitionId eq '62e90394-69f5-4237-9190-012177145e10'&expand=principal"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleAssignments(principal())",
+      "value": [
+        {
+          "directoryScopeId": "/",
+          "id": "fa4efa4e-0000-4000-8000-000000000401",
+          "principal": {
+            "@odata.type": "#microsoft.graph.user",
+            "businessPhones": [],
+            "displayName": "Anna Admin",
+            "givenName": null,
+            "id": "fa4efa4e-0000-4000-8000-000000000101",
+            "jobTitle": null,
+            "mail": null,
+            "mobilePhone": null,
+            "officeLocation": null,
+            "preferredLanguage": null,
+            "surname": null,
+            "userPrincipalName": "anna.admin@contoso.onmicrosoft.com"
+          },
+          "principalId": "fa4efa4e-0000-4000-8000-000000000101",
+          "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+        },
+        {
+          "directoryScopeId": "/",
+          "id": "fa4efa4e-0000-4000-8000-000000000402",
+          "principal": {
+            "@odata.type": "#microsoft.graph.user",
+            "businessPhones": [],
+            "displayName": "Emergency Access",
+            "givenName": null,
+            "id": "fa4efa4e-0000-4000-8000-0000000000b1",
+            "jobTitle": null,
+            "mail": null,
+            "mobilePhone": null,
+            "officeLocation": null,
+            "preferredLanguage": null,
+            "surname": null,
+            "userPrincipalName": "emergency.access@contoso.onmicrosoft.com"
+          },
+          "principalId": "fa4efa4e-0000-4000-8000-0000000000b1",
+          "roleDefinitionId": "62e90394-69f5-4237-9190-012177145e10"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "well-configured",
+  "description": "Entra ID P1. Conditional Access requires MFA for all users (with an excluded emergency access account) and for administrators, and blocks legacy authentication. Four Global Administrators (one of them through a role-assignable group), no user consent, guests restricted. SharePoint sharing with new and existing guests. The audit log test is skipped in replay (Exchange Online).",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.FINMA.1001": "Passed",
+    "MP.TH.FINMA.1002": "Passed",
+    "MP.TH.FINMA.1003": "Passed",
+    "MP.TH.FINMA.1004": "Passed",
+    "MP.TH.FINMA.1005": "Passed",
+    "MP.TH.FINMA.1006": "Passed",
+    "MP.TH.FINMA.1007": "Skipped"
+  }
+}

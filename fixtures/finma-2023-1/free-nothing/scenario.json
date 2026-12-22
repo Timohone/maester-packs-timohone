@@ -1,0 +1,20 @@
+{
+  "name": "free-nothing",
+  "description": "Entra ID Free with security defaults off. Listing Conditional Access policies answers 403. SharePoint allows Anyone links. The audit log test is skipped in replay (Exchange Online).",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.FINMA.1001": "Failed",
+    "MP.TH.FINMA.1002": "Failed",
+    "MP.TH.FINMA.1003": "Failed",
+    "MP.TH.FINMA.1004": "Failed",
+    "MP.TH.FINMA.1005": "Failed",
+    "MP.TH.FINMA.1006": "Failed",
+    "MP.TH.FINMA.1007": "Skipped"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "no-sharepoint",
+  "description": "As well-configured, but the tenant has no SharePoint Online: the settings answer 404.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.FINMA.1001": "Passed",
+    "MP.TH.FINMA.1002": "Passed",
+    "MP.TH.FINMA.1003": "Passed",
+    "MP.TH.FINMA.1004": "Passed",
+    "MP.TH.FINMA.1005": "Passed",
+    "MP.TH.FINMA.1006": "Skipped",
+    "MP.TH.FINMA.1007": "Skipped"
+  }
+}

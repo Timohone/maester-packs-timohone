@@ -1,0 +1,11 @@
+{
+  "Id": "TH.FINMA",
+  "Name": "FINMA-RS 2023/1 (Schweiz) – Microsoft 365",
+  "Source": "Custom",
+  "RequiresMaester": "3.1",
+  "Frameworks": [
+    {
+      "Key": "ch-finma-rs-2023-1"
+    }
+  ]
+}

@@ -1,5 +1,17 @@
 # Changelog
 
+## finma-2023-1 0.1.0
+
+Unreleased.
+
+- **MP.TH.FINMA.1001** All users must use multifactor authentication (`ch-finma-rs-2023-1:rz-64`, `ch-finma-rs-2023-1:rz-78`)
+- **MP.TH.FINMA.1002** Administrators must use multifactor authentication (`ch-finma-rs-2023-1:rz-80`)
+- **MP.TH.FINMA.1003** Legacy authentication is blocked (`ch-finma-rs-2023-1:rz-64`)
+- **MP.TH.FINMA.1004** Two to four permanent Global Administrators (`ch-finma-rs-2023-1:rz-78`, `ch-finma-rs-2023-1:rz-80`)
+- **MP.TH.FINMA.1005** Users cannot consent to applications on their own (`ch-finma-rs-2023-1:rz-78`)
+- **MP.TH.FINMA.1006** SharePoint and OneDrive do not allow anonymous links (`ch-finma-rs-2023-1:rz-76`, `ch-finma-rs-2023-1:rz-78`)
+- **MP.TH.FINMA.1007** The unified audit log is turned on (`ch-finma-rs-2023-1:rz-65`, `ch-finma-rs-2023-1:rz-77`)
+
 ## ndsg 0.1.0
 
 Unreleased.

@@ -12,6 +12,7 @@ are tested only against mock data.
 | --- | --- | --- | --- | --- |
 | IKT-Minimalstandard (Schweiz) – Microsoft Entra ID | [ikt-ms](ikt-ms/README.md) | `TH.IKT` | Entra ID against measures of the IKT-Minimalstandard 2023 | Preview, not released |
 | nDSG / DSV (Schweiz) – Microsoft 365 | [ndsg](ndsg/README.md) | `TH.NDSG` | Microsoft 365 settings that support data security under DSG Art. 8 and DSV Art. 3 and 4 | Preview, not released |
+| FINMA-RS 2023/1 (Schweiz) – Microsoft 365 | [finma-2023-1](finma-2023-1/README.md) | `TH.FINMA` | Microsoft 365 settings that support a few technical requirements of FINMA-RS 2023/1 (Rz 64, 65, 76–80) | Preview, not released |
 
 ## Install and run
 

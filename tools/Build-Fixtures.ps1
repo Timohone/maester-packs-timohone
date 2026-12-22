@@ -22,7 +22,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('ikt-ms', 'ndsg')]
+    [ValidateSet('ikt-ms', 'ndsg', 'finma-2023-1')]
     [string] $Pack = 'ikt-ms',
 
     [string] $Root = (Join-Path (Split-Path -Parent $PSScriptRoot) "fixtures/$Pack")
@@ -230,7 +230,8 @@ function GraphError([string] $code, [string] $message, [int] $n) {
 
 $common = @{ Path = $Root }
 switch ($Pack) {
-    'ikt-ms' {
+    { $_ -in 'ikt-ms', 'finma-2023-1' } {
+        # finma-2023-1 has the checks of ikt-ms (without guest access) plus SharePoint sharing and the audit log.
         $scenarios = @{
             'well-configured'      = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
             'badly-configured'     = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabledForReportingButNotEnforced'); Admins = @($admin1, $automation); Consent = @('microsoft-user-default-legacy'); Guests = $memberGuests }
@@ -259,6 +260,14 @@ switch ($Pack) {
         $legacy = $scenarios['legacy-auth-not-blocked'].Ca.value[2]
         $legacy.displayName = 'CA003: Require MFA for legacy authentication'
         $legacy.grantControls = Grant @('mfa')
+        if ($Pack -eq 'finma-2023-1') {
+            foreach ($s in $scenarios.Values) { $s.Spo = 'externalUserSharingOnly' }
+            $scenarios['badly-configured'].Spo = 'externalUserAndGuestSharing'
+            $scenarios['free-nothing'].Spo = 'externalUserAndGuestSharing'
+            $scenarios['security-defaults'].Spo = 'disabled'
+            $scenarios['service-principal-admin'].Spo = 'existingExternalUserSharingOnly'
+            $scenarios['no-sharepoint'] = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); SpoStatus = 404 } + $wellTenant
+        }
     }
     'ndsg' {
         # No admin test in this pack, so no role assignments. Spo is the sharingCapability, SpoStatus an error answer.

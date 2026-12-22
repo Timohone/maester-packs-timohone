@@ -1,0 +1,50 @@
+{
+  "note": "SharePoint sharing: externalUserAndGuestSharing.",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/admin/sharepoint/settings",
+    "key": "GET v1.0/admin/sharepoint/settings"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#admin/sharepoint/settings/$entity",
+      "allowedDomainGuidsForSyncApp": [],
+      "availableManagedPathsForSiteCreation": [
+        "/sites/",
+        "/teams/"
+      ],
+      "deletedUserPersonalSiteRetentionPeriodInDays": 30,
+      "excludedFileExtensionsForSyncApp": [],
+      "idleSessionSignOut": {
+        "isEnabled": false,
+        "signOutAfterInSeconds": 0,
+        "warnAfterInSeconds": 0
+      },
+      "imageTaggingOption": "basic",
+      "isCommentingOnSitePagesEnabled": true,
+      "isFileActivityNotificationEnabled": true,
+      "isLegacyAuthProtocolsEnabled": false,
+      "isLoopEnabled": true,
+      "isMacSyncAppEnabled": true,
+      "isRequireAcceptingUserToMatchInvitedUserEnabled": true,
+      "isResharingByExternalUsersEnabled": false,
+      "isSharePointMobileNotificationEnabled": true,
+      "isSharePointNewsfeedEnabled": true,
+      "isSiteCreationEnabled": true,
+      "isSiteCreationUIEnabled": true,
+      "isSitePagesCreationEnabled": true,
+      "isSitesStorageLimitAutomatic": true,
+      "isSyncButtonHiddenOnPersonalSite": false,
+      "isUnmanagedSyncAppForTenantRestricted": false,
+      "personalSiteDefaultStorageLimitInMB": 1048576,
+      "sharingAllowedDomainList": [],
+      "sharingBlockedDomainList": [],
+      "sharingCapability": "externalUserAndGuestSharing",
+      "sharingDomainRestrictionMode": "none",
+      "siteCreationDefaultManagedPath": "/sites/",
+      "siteCreationDefaultStorageLimitInMB": 26214400,
+      "tenantDefaultTimezone": "(UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna"
+    }
+  }
+}

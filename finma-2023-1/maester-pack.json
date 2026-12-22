@@ -1,0 +1,36 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-1.0.json",
+  "Id": "timohone.finma-2023-1",
+  "Guid": "fa388049-72aa-42e0-8f05-ba02a1a53ec9",
+  "Name": "FINMA-RS 2023/1 (Schweiz) – Microsoft 365",
+  "Description": "Checks Microsoft 365 settings that support a few technical requirements of FINMA circular 2023/1 (operational risks and resilience – banks) on cyber risks and critical data. Each test names the margin numbers (Rz) it supports.",
+  "Version": "0.1.0",
+  "Publisher": "timohone",
+  "License": "MIT",
+  "Homepage": "https://github.com/Timohone/maester-packs-timohone/tree/main/finma-2023-1",
+  "Support": "https://github.com/Timohone/maester-packs-timohone/issues",
+  "RequiresMaester": ">=3.1",
+  "Code": "TH.FINMA",
+  "Suites": [
+    "tests"
+  ],
+  "Helpers": [
+    "helpers"
+  ],
+  "Guide": "maester-pack.guide.json",
+  "Uses": {
+    "Services": [
+      "Graph",
+      "ExchangeOnline"
+    ],
+    "GraphScopes": [
+      "Policy.Read.All",
+      "RoleManagement.Read.Directory",
+      "Directory.Read.All",
+      "SharePointTenantSettings.Read.All"
+    ],
+    "TenantWrites": [],
+    "Network": [],
+    "Modules": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "admin-role-excluded",
+  "description": "Entra ID P1, security defaults off. The MFA policy for all users excludes the Global Administrator role, and the MFA policy for administrators is off. SharePoint sharing with new and existing guests. The audit log test is skipped in replay (Exchange Online).",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.FINMA.1001": "Passed",
+    "MP.TH.FINMA.1002": "Failed",
+    "MP.TH.FINMA.1003": "Passed",
+    "MP.TH.FINMA.1004": "Passed",
+    "MP.TH.FINMA.1005": "Passed",
+    "MP.TH.FINMA.1006": "Passed",
+    "MP.TH.FINMA.1007": "Skipped"
+  }
+}

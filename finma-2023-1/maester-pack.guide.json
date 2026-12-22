@@ -1,0 +1,51 @@
+{
+  "$schema": "https://maester.dev/schemas/maester-pack-guide-1.0.json",
+  "Summary": "Preview, not released yet. Checks Microsoft 365 settings that support a few technical requirements of FINMA circular 2023/1 (Rz 64, 65 and 76 to 80). The circular addresses banks, and securities firms where it applies to them. It is not legal advice or a proof of compliance: a passing check covers only the setting it reads, not the institution's management of operational risks. Every test is read-only and names the margin numbers it supports, so the Maester report lists the results under them.",
+  "Prerequisites": [
+    {
+      "Text": "PowerShell 7.4 or later and Maester 3.1 or later."
+    },
+    {
+      "Text": "An account with the Global Reader role."
+    },
+    {
+      "Text": "Conditional Access needs Entra ID P1. Without it, the MFA tests pass only when security defaults are on."
+    },
+    {
+      "Text": "The unified audit log test needs a connection to Exchange Online; without it, Maester skips that test."
+    }
+  ],
+  "Connect": {
+    "Steps": [
+      {
+        "Text": "Connect Maester to Microsoft Graph and Exchange Online. Its default Graph scopes include everything this pack reads.",
+        "Command": "Connect-Maester -Service Graph, ExchangeOnline"
+      }
+    ]
+  },
+  "Run": {
+    "Commands": [
+      {
+        "Text": "Only this pack",
+        "Command": "Invoke-Maester -Pack TH.FINMA -SkipBuiltIn"
+      },
+      {
+        "Text": "Maester's tests and this pack",
+        "Command": "Invoke-Maester -Pack TH.FINMA"
+      }
+    ]
+  },
+  "AppOnly": {
+    "Supported": true,
+    "Methods": {
+      "Certificate": true,
+      "ClientSecret": true,
+      "ManagedIdentity": true,
+      "WorkloadIdentity": true
+    },
+    "Text": "Give the app the Graph application permissions listed on this page. For the audit log test, also give it the Exchange Online application permission Exchange.ManageAsApp and an Entra role such as Global Reader. Connect with Connect-MgGraph and Connect-ExchangeOnline, and run Invoke-Maester -Pack TH.FINMA -SkipBuiltIn -SkipGraphConnect -NonInteractive."
+  },
+  "Support": {
+    "Pack": "https://github.com/Timohone/maester-packs-timohone/issues"
+  }
+}

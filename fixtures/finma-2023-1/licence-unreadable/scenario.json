@@ -1,0 +1,20 @@
+{
+  "name": "licence-unreadable",
+  "description": "Entra ID P1 with the Conditional Access policies of well-configured, but subscribedSkus answers 403. MP.TH.IKT.1004 ends in Error: without the licences Maester cannot tell whether to read the PIM assignments. SharePoint sharing with new and existing guests. The audit log test is skipped in replay (Exchange Online).",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.FINMA.1001": "Passed",
+    "MP.TH.FINMA.1002": "Passed",
+    "MP.TH.FINMA.1003": "Passed",
+    "MP.TH.FINMA.1004": "Error",
+    "MP.TH.FINMA.1005": "Passed",
+    "MP.TH.FINMA.1006": "Passed",
+    "MP.TH.FINMA.1007": "Skipped"
+  }
+}

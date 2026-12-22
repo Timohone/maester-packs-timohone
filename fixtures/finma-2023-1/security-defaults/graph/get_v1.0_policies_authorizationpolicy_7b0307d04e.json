@@ -1,0 +1,35 @@
+{
+  "note": "User consent: microsoft-user-default-low. Guest role 10dae51f-b6af-4016-8d66-8c2a99b929b3.",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/policies/authorizationpolicy",
+    "key": "GET v1.0/policies/authorizationpolicy"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#policies/authorizationPolicy/$entity",
+      "allowEmailVerifiedUsersToJoinOrganization": false,
+      "allowInvitesFrom": "everyone",
+      "allowUserConsentForRiskyApps": null,
+      "allowedToSignUpEmailBasedSubscriptions": true,
+      "allowedToUseSSPR": true,
+      "blockMsolPowerShell": false,
+      "defaultUserRolePermissions": {
+        "allowedToCreateApps": false,
+        "allowedToCreateSecurityGroups": true,
+        "allowedToCreateTenants": false,
+        "allowedToReadBitlockerKeysForOwnedDevice": true,
+        "allowedToReadOtherUsers": true,
+        "permissionGrantPoliciesAssigned": [
+          "ManagePermissionGrantsForSelf.microsoft-user-default-low",
+          "ManagePermissionGrantsForOwnedResource.microsoft-dynamically-managed-permissions-for-team"
+        ]
+      },
+      "description": "Used to manage authorization related settings across the company.",
+      "displayName": "Authorization Policy",
+      "guestUserRoleId": "10dae51f-b6af-4016-8d66-8c2a99b929b3",
+      "id": "authorizationPolicy"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "risk-only-mfa",
+  "description": "Entra ID P1, security defaults off. The only MFA policy for all users applies to medium and high sign-in risk only. SharePoint sharing with new and existing guests. The audit log test is skipped in replay (Exchange Online).",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.FINMA.1001": "Failed",
+    "MP.TH.FINMA.1002": "Passed",
+    "MP.TH.FINMA.1003": "Passed",
+    "MP.TH.FINMA.1004": "Passed",
+    "MP.TH.FINMA.1005": "Passed",
+    "MP.TH.FINMA.1006": "Passed",
+    "MP.TH.FINMA.1007": "Skipped"
+  }
+}
