@@ -1,0 +1,14 @@
+{
+  "name": "licence-unreadable",
+  "description": "Entra ID P1 with the Conditional Access policies of well-configured, but subscribedSkus answers 403.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.IKT.1001": "Passed"
+  }
+}

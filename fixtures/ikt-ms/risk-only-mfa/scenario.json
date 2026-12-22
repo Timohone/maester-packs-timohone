@@ -1,0 +1,14 @@
+{
+  "name": "risk-only-mfa",
+  "description": "Entra ID P1, security defaults off. The only MFA policy for all users applies to medium and high sign-in risk only.",
+  "sanitized": false,
+  "context": {
+    "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
+    "account": "admin@contoso.onmicrosoft.com",
+    "authType": "Delegated",
+    "environment": "Global"
+  },
+  "expectations": {
+    "MP.TH.IKT.1001": "Failed"
+  }
+}

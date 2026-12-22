@@ -1,0 +1,47 @@
+{
+  "note": "Entra ID P1 (AAD_PREMIUM).",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/subscribedskus",
+    "key": "GET v1.0/subscribedskus"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#subscribedSkus",
+      "value": {
+        "accountId": "fa4efa4e-0000-4000-8000-000000000000",
+        "accountName": "contoso",
+        "appliesTo": "User",
+        "capabilityStatus": "Enabled",
+        "consumedUnits": 12,
+        "id": "fa4efa4e-0000-4000-8000-000000000000_078d2b04-f1bd-4111-bbd5-b4b2f9bd5e50",
+        "prepaidUnits": {
+          "enabled": 25,
+          "lockedOut": 0,
+          "suspended": 0,
+          "warning": 0
+        },
+        "servicePlans": [
+          {
+            "appliesTo": "User",
+            "provisioningStatus": "Success",
+            "servicePlanId": "41781fb2-bc02-4b7c-bd55-b576c07bb09d",
+            "servicePlanName": "AAD_PREMIUM"
+          },
+          {
+            "appliesTo": "User",
+            "provisioningStatus": "Success",
+            "servicePlanId": "8a256a2b-b617-496d-b51b-e76466e88db0",
+            "servicePlanName": "MFA_PREMIUM"
+          }
+        ],
+        "skuId": "078d2b04-f1bd-4111-bbd5-b4b2f9bd5e50",
+        "skuPartNumber": "AAD_PREMIUM",
+        "subscriptionIds": [
+          "fa4efa4e-0000-4000-8000-0000000000a1"
+        ]
+      }
+    }
+  }
+}

@@ -5,9 +5,11 @@ The IKT-Minimalstandard measure **PR.AC-7** asks that users, devices and other a
 The test passes when either:
 
 - **security defaults** are on (free with every tenant), or
-- an **enabled** Conditional Access policy (Entra ID P1) includes **all users** and **all cloud apps** and requires **MFA** or an **authentication strength**.
+- an **enabled** Conditional Access policy (Entra ID P1) includes **all users** and **all cloud apps** and requires **MFA** or an **authentication strength** that satisfies MFA.
 
-Report-only policies do not count, because they enforce nothing. A policy may exclude emergency access accounts; the exclusions are listed in the result so you can confirm each one is intended.
+The policy must apply to every sign-in: no sign-in, user or insider risk condition, no platform, location or device filter, no authentication flow condition, no excluded apps, and all client apps (or both browser and mobile apps and desktop clients). With several grant controls joined by **OR**, each of them must be MFA. Report-only policies do not count, because they enforce nothing.
+
+A policy may exclude emergency access accounts, groups, roles or guests; the exclusions are listed in the result so you can confirm each one is intended.
 
 #### Remediation action
 

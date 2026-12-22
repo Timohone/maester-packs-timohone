@@ -26,24 +26,28 @@ function Test-ThIktAllUsersMfa {
 
     $policies = @(Get-ThEnabledCaPolicy | Where-Object {
             @($_.conditions.users.includeUsers) -contains 'All' -and
-            @($_.conditions.applications.includeApplications) -contains 'All' -and
+            (Test-ThCaAppliesToAll -Policy $_) -and
             (Test-ThCaRequiresMfa -Policy $_)
         })
 
     if ($policies.Count -eq 0) {
         Add-MtTestResultDetail -Result ('Security defaults are off, and no enabled Conditional Access policy requires multifactor authentication ' +
-            'for all users and all cloud apps. Report-only policies do not count.')
+            'for all users and all cloud apps without further conditions. Report-only policies, and policies limited to ' +
+            'certain risk levels, platforms, locations, devices, client apps or authentication flows, do not count.')
         return $false
     }
 
     $rows = foreach ($policy in $policies) {
         $users = $policy.conditions.users
         $excluded = @(@($users.excludeUsers) + @($users.excludeGroups) + @($users.excludeRoles) | Where-Object { $_ })
+        if ($users.excludeGuestsOrExternalUsers) {
+            $excluded += "guests or external users ($($users.excludeGuestsOrExternalUsers.guestOrExternalUserTypes))"
+        }
         $name = "$($policy.displayName)" -replace '\|', '\|'
         $exclusions = if ($excluded.Count) { $excluded -join ', ' } else { 'none' }
         "| $name | $exclusions |"
     }
-    $table = (@('| Policy | Excluded users, groups and roles |', '| --- | --- |') + $rows) -join "`n"
+    $table = (@('| Policy | Excluded users, groups, roles and guests |', '| --- | --- |') + $rows) -join "`n"
     Add-MtTestResultDetail -Result "Well done. These enabled Conditional Access policies require multifactor authentication for all users:`n`n$table"
     return $true
 }
