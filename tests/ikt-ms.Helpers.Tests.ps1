@@ -87,6 +87,17 @@ Describe 'Test-ThCaAppliesToAll' {
         Test-ThCaAppliesToAll -Policy (New-Policy $Change) | Should -Be $Expected
     }
 
+    It 'is <Expected> for the Global Administrator role and <Case>' -ForEach @(
+        @{ Case = 'the role included'; Users = @{ includeUsers = @(); includeRoles = @('62e90394-69f5-4237-9190-012177145e10'); excludeRoles = @() }; Expected = $true }
+        @{ Case = 'all users included'; Users = @{ includeUsers = @('All'); includeRoles = @(); excludeRoles = @() }; Expected = $true }
+        @{ Case = 'all users included and the role excluded'; Users = @{ includeUsers = @('All'); includeRoles = @(); excludeRoles = @('62e90394-69f5-4237-9190-012177145e10') }; Expected = $false }
+        @{ Case = 'another role included'; Users = @{ includeUsers = @(); includeRoles = @('194ae4cb-b126-40b2-bd5b-6091b380977d'); excludeRoles = @() }; Expected = $false }
+        @{ Case = 'a group included'; Users = @{ includeUsers = @(); includeGroups = @('fa4efa4e-0000-4000-8000-0000000002a1'); includeRoles = @(); excludeRoles = @() }; Expected = $false }
+    ) {
+        $policy = New-Policy @{ users = [pscustomobject]$Users }
+        Test-ThCaAppliesToAll -Policy $policy -RoleId '62e90394-69f5-4237-9190-012177145e10' | Should -Be $Expected
+    }
+
     It 'ignores the client app types when asked' {
         Test-ThCaAppliesToAll -Policy (New-Policy @{ clientAppTypes = @('exchangeActiveSync', 'other') }) -IgnoreClientAppTypes | Should -BeTrue
     }

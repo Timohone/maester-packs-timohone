@@ -1,6 +1,6 @@
 {
   "name": "well-configured",
-  "description": "Entra ID P1. Conditional Access requires MFA for all users (with an excluded emergency access account) and for administrators, and blocks legacy authentication. Three Global Administrators, no user consent, guests restricted.",
+  "description": "Entra ID P1. Conditional Access requires MFA for all users (with an excluded emergency access account) and for administrators, and blocks legacy authentication. Four Global Administrators (one of them through a role-assignable group), no user consent, guests restricted.",
   "sanitized": false,
   "context": {
     "tenantId": "fa4efa4e-0000-4000-8000-000000000000",
@@ -9,6 +9,11 @@
     "environment": "Global"
   },
   "expectations": {
-    "MP.TH.IKT.1001": "Passed"
+    "MP.TH.IKT.1001": "Passed",
+    "MP.TH.IKT.1002": "Passed",
+    "MP.TH.IKT.1003": "Passed",
+    "MP.TH.IKT.1004": "Passed",
+    "MP.TH.IKT.1005": "Passed",
+    "MP.TH.IKT.1006": "Passed"
   }
 }

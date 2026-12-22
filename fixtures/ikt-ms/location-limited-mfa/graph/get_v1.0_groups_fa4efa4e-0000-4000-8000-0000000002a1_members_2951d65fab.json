@@ -1,0 +1,30 @@
+{
+  "note": "Members of the role-assignable group Global Administrators.",
+  "request": {
+    "method": "GET",
+    "uri": "v1.0/groups/fa4efa4e-0000-4000-8000-0000000002a1/members",
+    "key": "GET v1.0/groups/fa4efa4e-0000-4000-8000-0000000002a1/members"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#directoryObjects",
+      "value": [
+        {
+          "@odata.type": "#microsoft.graph.user",
+          "businessPhones": [],
+          "displayName": "Carla Admin",
+          "givenName": null,
+          "id": "fa4efa4e-0000-4000-8000-000000000103",
+          "jobTitle": null,
+          "mail": null,
+          "mobilePhone": null,
+          "officeLocation": null,
+          "preferredLanguage": null,
+          "surname": null,
+          "userPrincipalName": "carla.admin@contoso.onmicrosoft.com"
+        }
+      ]
+    }
+  }
+}

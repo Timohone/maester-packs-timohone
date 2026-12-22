@@ -5,8 +5,12 @@ function Test-ThCaAppliesToAll {
     no application filter, risk, platform, location, device or authentication flow condition that narrows it.
 
     .DESCRIPTION
-    Which users the policy targets is left to the caller. Excluded users, groups, roles and guests do not stop a
-    policy from applying to all; the caller lists them.
+    Which users the policy targets is left to the caller, unless RoleId is given. Excluded users, groups and guests
+    do not stop a policy from applying to all; the caller lists them.
+
+    .PARAMETER RoleId
+    Also require the policy to target the holders of this directory role (template ID): it includes all users or
+    the role, and does not exclude the role.
 
     .PARAMETER IgnoreClientAppTypes
     Do not require the policy to cover all client apps, for a policy aimed at certain clients (legacy authentication).
@@ -17,11 +21,19 @@ function Test-ThCaAppliesToAll {
         [Parameter(Mandatory)]
         [object] $Policy,
 
-        [switch] $IgnoreClientAppTypes
+        [switch] $IgnoreClientAppTypes,
+
+        [string] $RoleId
     )
 
     $c = $Policy.conditions
     if ($null -eq $c) { return $false }
+
+    if ($RoleId) {
+        $users = $c.users
+        if (@($users.excludeRoles) -contains $RoleId) { return $false }
+        if (@($users.includeUsers) -notcontains 'All' -and @($users.includeRoles) -notcontains $RoleId) { return $false }
+    }
 
     $apps = $c.applications
     if (@($apps.includeApplications) -notcontains 'All' -or @($apps.excludeApplications | Where-Object { $_ }).Count -gt 0) { return $false }

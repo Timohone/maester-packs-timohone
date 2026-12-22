@@ -27,6 +27,7 @@ Test IDs are `MP.<code>.<number>`, numbered from 1001 in the order tests are add
 | `fixtures/<folder>/<scenario>/` | Mock Graph data: `scenario.json` (the result each test must have), `index.json` and `graph/` |
 | `tests/` | Pester tests: the scenarios replayed against each pack, and tests of the helpers. Not installed with any pack |
 | `tools/Test-Pack.ps1` | The pack checks CI runs |
+| `tools/Build-Fixtures.ps1` | Writes the Graph fixtures of the ikt-ms scenarios (`scenario.json` is kept by hand) |
 
 ## Develop
 
@@ -46,6 +47,7 @@ Invoke-MtTest -Path ./ikt-ms
 Disable-MtGraphFixture
 ```
 
+The ikt-ms fixtures are generated: change a scenario in `tools/Build-Fixtures.ps1`, run it, then run the tests.
 Hand-made fixtures use fake IDs starting with `fa4efa4e` and the domain `contoso.onmicrosoft.com`. Never commit a
 `.salt` file from a recording.
 

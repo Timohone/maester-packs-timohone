@@ -39,22 +39,8 @@ function Test-ThIktAllUsersMfa {
         return $false
     }
 
-    $rows = foreach ($policy in $policies) {
-        $users = $policy.conditions.users
-        $excluded = @(@($users.excludeUsers) + @($users.excludeGroups) + @($users.excludeRoles) | Where-Object { $_ })
-        if ($users.excludeGuestsOrExternalUsers) {
-            $excluded += "guests or external users ($($users.excludeGuestsOrExternalUsers.guestOrExternalUserTypes))"
-        }
-        $name = "$($policy.displayName)" -replace '\|', '\|'
-        $exclusions = if ($excluded.Count) { $excluded -join ', ' } else { 'none' }
-        "| $name | $exclusions |"
-    }
-    $table = (@('| Policy | Excluded users, groups, roles and guests |', '| --- | --- |') + $rows) -join "`n"
-    $result = "Well done. These enabled Conditional Access policies require multifactor authentication for all users:`n`n$table"
-    if (-not $ca.LicenceVerified) {
-        $result += ("`n`n**Note:** the tenant's licences could not be read, so it is not confirmed that the tenant has Entra ID P1 " +
-            'and that these policies are enforced. Grant LicenseAssignment.Read.All (or Organization.Read.All) to confirm it.')
-    }
+    $result = Format-ThCaPolicyResult -Policy $policies -LicenceVerified $ca.LicenceVerified `
+        -Intro 'Well done. These enabled Conditional Access policies require multifactor authentication for all users:'
     Add-MtTestResultDetail -Result $result
     return $true
 }

@@ -24,6 +24,7 @@
     ],
     "GraphScopes": [
       "Policy.Read.All",
+      "RoleManagement.Read.Directory",
       "Directory.Read.All"
     ],
     "TenantWrites": [],

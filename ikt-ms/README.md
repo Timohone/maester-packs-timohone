@@ -13,14 +13,16 @@ The tests only read configuration; they change nothing in the tenant.
     Connect-Maester
     Invoke-Maester -Pack TH.IKT
 
-Maester's default Graph scopes include what the pack reads (`Policy.Read.All`, and `Directory.Read.All` for the
-tenant's licences). An account with the Global Reader role is enough.
+Maester's default Graph scopes include what the pack reads: `Policy.Read.All` (security defaults, Conditional
+Access, authorization policy), `RoleManagement.Read.Directory` (Global Administrator assignments) and
+`Directory.Read.All` (licences, members of role-assignable groups). An account with the Global Reader role is enough.
 
 ## Licences
 
 Conditional Access needs Entra ID P1. In a tenant without it, the MFA tests pass when **security defaults** are on
 and fail when they are off: security defaults are free, so a tenant without P1 is not exempt. Report-only
-Conditional Access policies never count, because they enforce nothing.
+Conditional Access policies never count, because they enforce nothing. The tests of Global Administrators, user
+consent and guest access work on Entra ID Free.
 
 ## The framework file
 
@@ -30,6 +32,13 @@ IDs and sections, not the standard's text. `tools/Test-Pack.ps1` fails when the 
 
 ## Tests
 
-| ID | Title | Measure | Severity |
+| ID | Title | Control | Severity |
 | --- | --- | --- | --- |
-| MP.TH.IKT.1001 | All users must use multifactor authentication | PR.AC-7 | High |
+| MP.TH.IKT.1001 | All users must use multifactor authentication | `ch-ikt-ms:PR.AC-7` | High |
+| MP.TH.IKT.1002 | Administrators must use multifactor authentication | `ch-ikt-ms:PR.AC-7` | Critical |
+| MP.TH.IKT.1003 | Legacy authentication is blocked | `ch-ikt-ms:PR.AC-3`, `ch-ikt-ms:PR.AC-7` | High |
+| MP.TH.IKT.1004 | Two to four permanent Global Administrators | `ch-ikt-ms:PR.AC-4` | High |
+| MP.TH.IKT.1005 | Users cannot consent to applications on their own | `ch-ikt-ms:PR.AC-1` | High |
+| MP.TH.IKT.1006 | Guest users have restricted directory access | `ch-ikt-ms:PR.AC-4` | Medium |
+
+MP.TH.IKT.1004 takes the parameters `MinimumCount` (default 2) and `MaximumCount` (default 4).

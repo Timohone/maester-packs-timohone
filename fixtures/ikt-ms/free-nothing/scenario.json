@@ -9,6 +9,11 @@
     "environment": "Global"
   },
   "expectations": {
-    "MP.TH.IKT.1001": "Failed"
+    "MP.TH.IKT.1001": "Failed",
+    "MP.TH.IKT.1002": "Failed",
+    "MP.TH.IKT.1003": "Failed",
+    "MP.TH.IKT.1004": "Failed",
+    "MP.TH.IKT.1005": "Failed",
+    "MP.TH.IKT.1006": "Passed"
   }
 }

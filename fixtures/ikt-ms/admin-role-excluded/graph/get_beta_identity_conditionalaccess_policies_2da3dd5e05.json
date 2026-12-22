@@ -1,0 +1,201 @@
+{
+  "note": "Three Conditional Access policies, state enabled.",
+  "request": {
+    "method": "GET",
+    "uri": "beta/identity/conditionalaccess/policies",
+    "key": "GET beta/identity/conditionalaccess/policies"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "@odata.context": "https://graph.microsoft.com/beta/$metadata#identity/conditionalAccess/policies",
+      "value": [
+        {
+          "conditions": {
+            "applications": {
+              "applicationFilter": null,
+              "excludeApplications": [],
+              "includeApplications": [
+                "All"
+              ],
+              "includeAuthenticationContextClassReferences": [],
+              "includeUserActions": []
+            },
+            "clientAppTypes": [
+              "all"
+            ],
+            "clientApplications": null,
+            "deviceStates": null,
+            "devices": null,
+            "insiderRiskLevels": null,
+            "locations": null,
+            "platforms": null,
+            "servicePrincipalRiskLevels": [],
+            "signInRiskLevels": [],
+            "times": null,
+            "userRiskLevels": [],
+            "users": {
+              "excludeGroups": [],
+              "excludeGuestsOrExternalUsers": null,
+              "excludeRoles": [
+                "62e90394-69f5-4237-9190-012177145e10"
+              ],
+              "excludeUsers": [
+                "fa4efa4e-0000-4000-8000-0000000000b1"
+              ],
+              "includeGroups": [],
+              "includeGuestsOrExternalUsers": null,
+              "includeRoles": [],
+              "includeUsers": [
+                "All"
+              ]
+            }
+          },
+          "createdDateTime": "2026-01-10T10:00:00Z",
+          "displayName": "CA001: Require MFA for all users except administrators",
+          "grantControls": {
+            "authenticationStrength": null,
+            "builtInControls": [
+              "mfa"
+            ],
+            "customAuthenticationFactors": [],
+            "operator": "OR",
+            "termsOfUse": []
+          },
+          "id": "fa4efa4e-0000-4000-8000-0000000000c1",
+          "modifiedDateTime": "2026-02-01T10:00:00Z",
+          "partialEnablementStrategy": null,
+          "sessionControls": null,
+          "state": "enabled",
+          "templateId": null
+        },
+        {
+          "conditions": {
+            "applications": {
+              "applicationFilter": null,
+              "excludeApplications": [],
+              "includeApplications": [
+                "All"
+              ],
+              "includeAuthenticationContextClassReferences": [],
+              "includeUserActions": []
+            },
+            "clientAppTypes": [
+              "all"
+            ],
+            "clientApplications": null,
+            "deviceStates": null,
+            "devices": null,
+            "insiderRiskLevels": null,
+            "locations": null,
+            "platforms": null,
+            "servicePrincipalRiskLevels": [],
+            "signInRiskLevels": [],
+            "times": null,
+            "userRiskLevels": [],
+            "users": {
+              "excludeGroups": [],
+              "excludeGuestsOrExternalUsers": null,
+              "excludeRoles": [],
+              "excludeUsers": [
+                "fa4efa4e-0000-4000-8000-0000000000b1"
+              ],
+              "includeGroups": [],
+              "includeGuestsOrExternalUsers": null,
+              "includeRoles": [
+                "62e90394-69f5-4237-9190-012177145e10"
+              ],
+              "includeUsers": []
+            }
+          },
+          "createdDateTime": "2026-01-10T10:00:00Z",
+          "displayName": "CA002: Require phishing-resistant MFA for administrators",
+          "grantControls": {
+            "authenticationStrength": {
+              "allowedCombinations": [
+                "windowsHelloForBusiness",
+                "fido2",
+                "x509CertificateMultiFactor"
+              ],
+              "createdDateTime": "2021-12-01T00:00:00Z",
+              "description": "Phishing-resistant, Passwordless methods for the strongest protection, such as a FIDO2 security key",
+              "displayName": "Phishing-resistant MFA",
+              "id": "00000000-0000-0000-0000-000000000004",
+              "modifiedDateTime": "2021-12-01T00:00:00Z",
+              "policyType": "builtIn",
+              "requirementsSatisfied": "mfa"
+            },
+            "builtInControls": [],
+            "customAuthenticationFactors": [],
+            "operator": "OR",
+            "termsOfUse": []
+          },
+          "id": "fa4efa4e-0000-4000-8000-0000000000c2",
+          "modifiedDateTime": "2026-02-01T10:00:00Z",
+          "partialEnablementStrategy": null,
+          "sessionControls": null,
+          "state": "disabled",
+          "templateId": null
+        },
+        {
+          "conditions": {
+            "applications": {
+              "applicationFilter": null,
+              "excludeApplications": [],
+              "includeApplications": [
+                "All"
+              ],
+              "includeAuthenticationContextClassReferences": [],
+              "includeUserActions": []
+            },
+            "clientAppTypes": [
+              "exchangeActiveSync",
+              "other"
+            ],
+            "clientApplications": null,
+            "deviceStates": null,
+            "devices": null,
+            "insiderRiskLevels": null,
+            "locations": null,
+            "platforms": null,
+            "servicePrincipalRiskLevels": [],
+            "signInRiskLevels": [],
+            "times": null,
+            "userRiskLevels": [],
+            "users": {
+              "excludeGroups": [],
+              "excludeGuestsOrExternalUsers": null,
+              "excludeRoles": [],
+              "excludeUsers": [
+                "fa4efa4e-0000-4000-8000-0000000000b1"
+              ],
+              "includeGroups": [],
+              "includeGuestsOrExternalUsers": null,
+              "includeRoles": [],
+              "includeUsers": [
+                "All"
+              ]
+            }
+          },
+          "createdDateTime": "2026-01-10T10:00:00Z",
+          "displayName": "CA003: Block legacy authentication",
+          "grantControls": {
+            "authenticationStrength": null,
+            "builtInControls": [
+              "block"
+            ],
+            "customAuthenticationFactors": [],
+            "operator": "OR",
+            "termsOfUse": []
+          },
+          "id": "fa4efa4e-0000-4000-8000-0000000000c3",
+          "modifiedDateTime": "2026-02-01T10:00:00Z",
+          "partialEnablementStrategy": null,
+          "sessionControls": null,
+          "state": "enabled",
+          "templateId": null
+        }
+      ]
+    }
+  }
+}

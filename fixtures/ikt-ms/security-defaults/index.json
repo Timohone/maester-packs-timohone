@@ -7,8 +7,18 @@
       "status": 200
     },
     {
+      "key": "GET v1.0/policies/authorizationpolicy",
+      "file": "graph/get_v1.0_policies_authorizationpolicy_7b0307d04e.json",
+      "status": 200
+    },
+    {
       "key": "GET v1.0/policies/identitysecuritydefaultsenforcementpolicy",
       "file": "graph/get_v1.0_policies_identitysecuritydefaultsenforcementpolicy_762b2dc3a2.json",
+      "status": 200
+    },
+    {
+      "key": "GET v1.0/rolemanagement/directory/roleassignments?$filter=roleDefinitionId eq '62e90394-69f5-4237-9190-012177145e10'&expand=principal",
+      "file": "graph/get_v1.0_rolemanagement_directory_roleassignments_3d613352aa.json",
       "status": 200
     },
     {
