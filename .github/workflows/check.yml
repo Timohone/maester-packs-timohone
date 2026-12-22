@@ -21,7 +21,8 @@ jobs:
       - name: Install Maester and Pester
         shell: pwsh
         run: |
-          Install-PSResource -Name Maester -Version '[3.1.0,4.0.0)' -TrustRepository -Quiet
+          # Pinned to the tested build: 3.1.0 is not stable yet. Switch to -Version '[3.1.0,4.0.0)' once it is.
+          Install-PSResource -Name Maester -Version 3.1.0-rc04 -Prerelease -TrustRepository -Quiet
           Install-PSResource -Name Pester -Version '[5.7.0,7.0.0)' -TrustRepository -Quiet
           Get-InstalledPSResource Maester, Pester | Format-Table Name, Version
 

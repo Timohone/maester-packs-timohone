@@ -37,7 +37,9 @@ Test IDs are `MP.<code>.<number>`, numbered from 1001 in the order tests are add
 ## Develop
 
 ```powershell
-Install-PSResource Maester, Pester
+# 3.1.0 is not stable yet: use the build the packs are tested with, and '[3.1.0,4.0.0)' once it is.
+Install-PSResource Maester -Version 3.1.0-rc04 -Prerelease
+Install-PSResource Pester
 ./tools/Test-Pack.ps1          # Test-MtPack: valid, Low risk, no findings; framework file matches swiss-controls
 Invoke-Pester ./tests          # replays every scenario under fixtures/ against the pack
 ```
