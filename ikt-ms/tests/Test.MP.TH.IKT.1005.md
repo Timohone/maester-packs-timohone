@@ -6,7 +6,7 @@ The test reads the authorization policy (`defaultUserRolePermissions.permissionG
 
 - **Passed** when no app consent policy for users (`ManagePermissionGrantsForSelf.*`) is assigned: users cannot consent.
 - **Investigate** when only `ManagePermissionGrantsForSelf.microsoft-user-default-low` is assigned: users can consent to apps from verified publishers, for permissions classified as low impact. Whether that is acceptable depends on which permissions you classified.
-- **Failed** for any other policy, such as `microsoft-user-default-legacy` (any app, any permission that does not need an administrator) or a custom app consent policy.
+- **Failed** for any other policy: `microsoft-user-default-legacy` (any app, any permission that does not need an administrator), `microsoft-user-default-recommended` ("let Microsoft manage your consent settings", whose scope Microsoft can change), or a custom app consent policy.
 
 Consent by group or team owners for their own resources (`ManagePermissionGrantsForOwnedResource.*`) is not part of this test.
 

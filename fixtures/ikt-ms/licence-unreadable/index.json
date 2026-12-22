@@ -40,6 +40,26 @@
       "key": "GET v1.0/subscribedskus",
       "file": "graph/get_v1.0_subscribedskus_bbafe73091.json",
       "status": 403
+    },
+    {
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-0000000000b1?$select=id,accountEnabled",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-0000000000b1_21666a8fff.json",
+      "status": 200
+    },
+    {
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000101?$select=id,accountEnabled",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000101_73a232aae4.json",
+      "status": 200
+    },
+    {
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000102?$select=id,accountEnabled",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000102_551304cfbe.json",
+      "status": 200
+    },
+    {
+      "key": "GET v1.0/users/fa4efa4e-0000-4000-8000-000000000103?$select=id,accountEnabled",
+      "file": "graph/get_v1.0_users_fa4efa4e-0000-4000-8000-000000000103_c05f14f895.json",
+      "status": 200
     }
   ]
 }

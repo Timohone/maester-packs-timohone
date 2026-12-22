@@ -13,9 +13,11 @@ The tests only read configuration; they change nothing in the tenant.
     Connect-Maester
     Invoke-Maester -Pack TH.IKT
 
-Maester's default Graph scopes include what the pack reads: `Policy.Read.All` (security defaults, Conditional
-Access, authorization policy), `RoleManagement.Read.Directory` (Global Administrator assignments) and
-`Directory.Read.All` (licences, members of role-assignable groups). An account with the Global Reader role is enough.
+Maester's default Graph scopes cover what the pack reads; they include `RoleManagement.Read.All`, a superset of
+`RoleManagement.Read.Directory`. The pack reads with `Policy.Read.All` (security defaults, Conditional Access,
+authorization policy), `RoleManagement.Read.Directory` (Global Administrator assignments) and `Directory.Read.All`
+(licences, members of role-assignable groups, account state of administrators). An account with the Global Reader
+role is enough.
 
 ## Licences
 

@@ -49,6 +49,15 @@ function Skus([bool] $p1) {
     [ordered]@{ '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#subscribedSkus'; value = $value }
 }
 
+# Entra ID P2 (AAD_PREMIUM_P2): the P1 SKU with the P2 service plan added.
+function SkusP2 {
+    $skus = Skus $true
+    $sku = $skus.value[0]
+    $sku.skuId = '84a661c4-e949-4bd2-a560-ed7766fcaf2b'; $sku.skuPartNumber = 'AAD_PREMIUM_P2'; $sku.id = "$($tenant)_$($sku.skuId)"
+    $sku.servicePlans += [ordered]@{ servicePlanId = 'eec0eb4f-6444-4f95-aba0-50c24d67f998'; servicePlanName = 'AAD_PREMIUM_P2'; provisioningStatus = 'Success'; appliesTo = 'User' }
+    $skus
+}
+
 function SecDefaults([bool] $on) {
     [ordered]@{
         '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#policies/identitySecurityDefaultsEnforcementPolicy/$entity'
@@ -152,9 +161,29 @@ function RoleAssignments([object[]] $principals) {
     }
 }
 
+# Active Global Administrator schedule instances (PIM, v1.0); an entry with an end date is time-bound.
+function ScheduleInstances([object[]] $principals, [string[]] $timeBound) {
+    $i = 0
+    [ordered]@{
+        '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#roleManagement/directory/roleAssignmentScheduleInstances(principal())'
+        value = @(foreach ($p in $principals) {
+                $i++
+                [ordered]@{
+                    id = ('fa4efa4e-0000-4000-8000-0000000005{0:d2}' -f $i); principalId = $p.id; roleDefinitionId = $globalAdmin
+                    directoryScopeId = '/'; appScopeId = $null; startDateTime = '2026-01-05T08:00:00Z'
+                    endDateTime = $(if ($p.id -in $timeBound) { '2027-01-05T08:00:00Z' } else { $null })
+                    assignmentType = 'Assigned'; memberType = 'Direct'
+                    roleAssignmentOriginId = ('fa4efa4e-0000-4000-8000-0000000006{0:d2}' -f $i)
+                    roleAssignmentScheduleId = ('fa4efa4e-0000-4000-8000-0000000007{0:d2}' -f $i); principal = $p
+                }
+            })
+    }
+}
+
 $restrictedGuests = '2af84b1e-32c8-42b7-82bc-daa82404023b'
 $limitedGuests = '10dae51f-b6af-4016-8d66-8c2a99b929b3'
 $memberGuests = 'a0b1b346-4d3e-4e8b-98f8-753987be4970'
+$pimUri = "v1.0/roleManagement/directory/roleAssignmentScheduleInstances?`$filter=roleDefinitionId eq '$globalAdmin' and assignmentType eq 'Assigned'&expand=principal"
 $roleUri = "v1.0/roleManagement/directory/roleAssignments?`$filter=roleDefinitionId eq '$globalAdmin'&expand=principal"
 $admin1 = User 1 'Anna Admin'; $admin2 = User 2 'Beat Admin'; $admin3 = User 3 'Carla Admin'; $admin4 = User 4 'Dario Admin'
 $admin5 = User 5 'Elena Admin'; $breakGlassUser = User 99 'Emergency Access'
@@ -174,6 +203,9 @@ $scenarios = @{
     'licence-unreadable'   = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Sku403 = $true } + $wellTenant
     'admin-role-excluded'  = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
     'legacy-auth-not-blocked' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled') } + $wellTenant
+    'disabled-admin'       = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); Disabled = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
+    'pim-time-bound'       = @{ P1 = $true; P2 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2); TimeBound = @($admin2.id); Consent = @(); Guests = $restrictedGuests }
+    'service-principal-admin' = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); Admins = @($admin1, $admin2, $breakGlassUser, $automation); Consent = @(); Guests = $restrictedGuests }
 }
 $risky = $scenarios['risk-only-mfa'].Ca.value[0]
 $risky.displayName = 'CA001: Require MFA for risky sign-ins'
@@ -196,7 +228,8 @@ foreach ($name in $scenarios.Keys) {
             -Response ([ordered]@{ error = [ordered]@{ code = 'Authorization_RequestDenied'; message = 'Insufficient privileges to complete the operation.'; innerError = [ordered]@{ date = '2026-12-22T10:00:00'; 'request-id' = 'fa4efa4e-0000-4000-8000-0000000000e3'; 'client-request-id' = 'fa4efa4e-0000-4000-8000-0000000000e4' } } }) `
             -Note 'The licences cannot be read.'
     } else {
-        $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/subscribedSkus' -Response (Skus $s.P1) -Note $(if ($s.P1) { 'Entra ID P1 (AAD_PREMIUM).' } else { 'Entra ID Free: no subscriptions.' })
+        $skus = if ($s.P2) { SkusP2 } else { Skus $s.P1 }
+        $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/subscribedSkus' -Response $skus -Note $(if ($s.P2) { 'Entra ID P2 (AAD_PREMIUM_P2).' } elseif ($s.P1) { 'Entra ID P1 (AAD_PREMIUM).' } else { 'Entra ID Free: no subscriptions.' })
     }
     $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/policies/identitySecurityDefaultsEnforcementPolicy' -Response (SecDefaults $s.SD) -Note "Security defaults $(if ($s.SD) { 'on' } else { 'off' })."
     if ($s.Ca) {
@@ -210,7 +243,17 @@ foreach ($name in $scenarios.Keys) {
     }
     $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/policies/authorizationPolicy' -Response (AuthzPolicy $s.Consent $s.Guests) `
         -Note "User consent: $(if ($s.Consent) { $s.Consent -join ', ' } else { 'off' }). Guest role $($s.Guests)."
-    $null = New-MtGraphFixture @common -Scenario $name -Uri $roleUri -Response (RoleAssignments $s.Admins) -Note 'Active Global Administrator assignments.'
+    if ($s.P2) {
+        $null = New-MtGraphFixture @common -Scenario $name -Uri $pimUri -Response (ScheduleInstances $s.Admins $s.TimeBound) -Note 'Active Global Administrator assignments (PIM).'
+    } else {
+        $null = New-MtGraphFixture @common -Scenario $name -Uri $roleUri -Response (RoleAssignments $s.Admins) -Note 'Active Global Administrator assignments.'
+    }
+    foreach ($user in @(@($s.Admins) + @($s.GroupMembers) | Where-Object { $_ -and $_.'@odata.type' -eq '#microsoft.graph.user' })) {
+        $on = $user.id -notin $s.Disabled
+        $null = New-MtGraphFixture @common -Scenario $name -Uri "v1.0/users/$($user.id)?`$select=id,accountEnabled" `
+            -Response ([ordered]@{ '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#users(id,accountEnabled)/$entity'; id = $user.id; accountEnabled = $on }) `
+            -Note "Account $(if ($on) { 'enabled' } else { 'disabled' })."
+    }
     foreach ($group in @($s.Admins | Where-Object { $_.'@odata.type' -eq '#microsoft.graph.group' })) {
         $null = New-MtGraphFixture @common -Scenario $name -Uri "v1.0/groups/$($group.id)/members" `
             -Response ([ordered]@{ '@odata.context' = 'https://graph.microsoft.com/v1.0/$metadata#directoryObjects'; value = @($s.GroupMembers) }) `
