@@ -8,8 +8,8 @@ BeforeAll {
     . (Join-Path $PSScriptRoot '../shared/helpers/Test-ThSharePointAnonymousLinksOff.ps1')
 
     # An error as Graph throws it: an exception whose Response carries the status code.
-    function New-GraphError([string] $Status) {
-        $exception = [System.Exception]::new("Response status code does not indicate success: $Status")
+    function New-GraphError([string] $Status, [string] $Body = '') {
+        $exception = [System.Exception]::new("Response status code does not indicate success: $Status $Body")
         $exception | Add-Member -NotePropertyName Response -NotePropertyValue ([pscustomobject]@{ StatusCode = $Status })
         $exception
     }
@@ -211,7 +211,13 @@ Describe 'Test-ThSharePointAnonymousLinksOff' {
         $script:detail.Reason | Should -Not -BeNullOrEmpty
     }
 
-    It 'throws any other failure (<Status>)' -ForEach @(@{ Status = 'InternalServerError' }, @{ Status = 'Unauthorized' }) {
+    It 'skips with a reason when the tenant has no SharePoint licence (<Status>)' -ForEach @(@{ Status = 'BadRequest' }, @{ Status = '400' }) {
+        $script:failure = New-GraphError $Status '{"error":{"code":"BadRequest","message":"Tenant does not have a SPO license."}}'
+        Test-ThSharePointAnonymousLinksOff | Should -BeNullOrEmpty
+        $script:detail.SkippedBecause | Should -Be 'Custom'
+    }
+
+    It 'throws any other failure (<Status>)' -ForEach @(@{ Status = 'InternalServerError' }, @{ Status = 'Unauthorized' }, @{ Status = 'BadRequest' }) {
         $script:failure = New-GraphError $Status
         { Test-ThSharePointAnonymousLinksOff } | Should -Throw
     }

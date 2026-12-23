@@ -12,7 +12,9 @@ function Test-ThSharePointAnonymousLinksOff {
         $settings = Invoke-MtGraphRequest -RelativeUri 'admin/sharepoint/settings' -ApiVersion v1.0
     } catch {
         $status = $_.Exception.Response.StatusCode
-        if ("$status" -in 'Forbidden', '403', 'NotFound', '404') {
+        # A tenant without SharePoint Online answers 400 BadRequest "Tenant does not have a SPO license."
+        $noSpo = "$status" -in 'BadRequest', '400' -and "$_ $($_.ErrorDetails.Message)" -match 'does not have a SPO license'
+        if ($noSpo -or "$status" -in 'Forbidden', '403', 'NotFound', '404') {
             Add-MtTestResultDetail -SkippedBecause Custom -SkippedCustomReason ("The SharePoint settings cannot be read ($status): the tenant has no " +
                 'SharePoint Online, or the identity lacks SharePointTenantSettings.Read.All (Global Reader or SharePoint Administrator when signed in as a user).')
             return $null

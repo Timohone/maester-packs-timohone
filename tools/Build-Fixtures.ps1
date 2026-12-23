@@ -276,7 +276,7 @@ switch ($Pack) {
             $scenarios['free-nothing'].Spo = 'externalUserAndGuestSharing'
             $scenarios['security-defaults'].Spo = 'disabled'
             $scenarios['service-principal-admin'].Spo = 'existingExternalUserSharingOnly'
-            $scenarios['no-sharepoint'] = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); SpoStatus = 404 } + $wellTenant
+            $scenarios['no-sharepoint'] = @{ P1 = $true; SD = $false; Ca = (CaSet 'enabled'); SpoStatus = 400 } + $wellTenant
         }
     }
     'ndsg' {
@@ -293,7 +293,7 @@ switch ($Pack) {
             'sharepoint-unreadable' = $well.Clone()
         }
         $scenarios['members-can-invite'].Invites = 'adminsGuestInvitersAndAllMembers'
-        $scenarios['no-sharepoint'].Spo = $null; $scenarios['no-sharepoint'].SpoStatus = 404
+        $scenarios['no-sharepoint'].Spo = $null; $scenarios['no-sharepoint'].SpoStatus = 400
         $scenarios['sharepoint-unreadable'].Spo = $null; $scenarios['sharepoint-unreadable'].SpoStatus = 403
     }
 }
@@ -324,9 +324,10 @@ foreach ($name in $scenarios.Keys) {
     if ($s.Spo) {
         $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/admin/sharepoint/settings' -Response (SpoSettings $s.Spo) -Note "SharePoint sharing: $($s.Spo)."
     }
-    if ($s.SpoStatus -eq 404) {
-        $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/admin/sharepoint/settings' -StatusCode 404 `
-            -Response (GraphError 'itemNotFound' 'The tenant has no SharePoint Online.' 1) -Note 'A tenant without SharePoint Online.'
+    if ($s.SpoStatus -eq 400) {
+        # The answer a tenant without SharePoint Online gives, as recorded on a Free tenant.
+        $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/admin/sharepoint/settings' -StatusCode 400 `
+            -Response (GraphError 'BadRequest' 'Tenant does not have a SPO license.' 1) -Note 'A tenant without SharePoint Online.'
     }
     if ($s.SpoStatus -eq 403) {
         $null = New-MtGraphFixture @common -Scenario $name -Uri 'v1.0/admin/sharepoint/settings' -StatusCode 403 `

@@ -14,7 +14,7 @@
     {
       "key": "GET v1.0/admin/sharepoint/settings",
       "file": "graph/get_v1.0_admin_sharepoint_settings_97b175cf7d.json",
-      "status": 404
+      "status": 400
     },
     {
       "key": "GET v1.0/groups/fa4efa4e-0000-4000-8000-0000000002a1/members",
